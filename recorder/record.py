@@ -11,8 +11,8 @@ rendered offline over identical takes and scored by word error rate.
 
 Keys: Space start/stop a take · R redo this sentence · D delete this take · ← → move · Esc discard the take.
 
-One mic at a time (recommended, 2026-12-08): run it once per mic with a single --mic and the same
---session; the passes merge into one manifest. Recording several mics at once works, but on one
+One mic at a time (recommended, 2026-12-08): pick the mic in the window's list (Rescan after
+plugging or pairing one); every pass goes into the same session and manifest. Recording several mics at once works, but on one
 laptop a USB headset intermittently delivered silence while another mic recorded with it.
 
 Needs PipeWire (`pw-record`, `pactl`) and PyQt6 (Ubuntu: python3-pyqt6). Standard
@@ -37,7 +37,7 @@ from pathlib import Path
 
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QFont
-from PyQt6.QtWidgets import QApplication, QLabel, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QApplication, QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 ROOT = Path(__file__).resolve().parent.parent
 RATE = 48000
@@ -50,7 +50,7 @@ ROOM = {"id": "room", "kind": "room", "text": "Room tone: stay quiet for 5 secon
 
 # How to place each mic, shown in the banner. Matched on the label or description, first hit wins.
 PLACEMENT = [(("internal", "laptop", "pci"), "laptop mic: sit at your normal distance from the laptop"),
-             (("headset", "ath"), "headset: wear it, mic boom at your mouth"),
+             (("headset", "ath", "yealink", "jabra", "evolve"), "headset: wear it, mic boom at your mouth"),
              (("q2u", "handheld", "dynamic"), "hold it up to your mouth"),
              (("lav", "lapel"), "clip it to your collar")]
 
@@ -76,6 +76,22 @@ def sources():
     return found
 
 
+LABELS = [(("pci", "internal"), "internal"), (("q2u",), "q2u"), (("ath-m",), "headset"),
+          (("jabra",), "jabra"), (("boya", "by-cm"), "boya")]
+
+
+def label_for(m):
+    """A short, stable label per mic; Bluetooth gets '-bt' so the same headset wired and over
+    Bluetooth stay apart (e.g. yealink-usb, yealink-bt)."""
+    text = (m["node"] + " " + m["description"]).lower()
+    base = next((lab for keys, lab in LABELS if any(k in text for k in keys)), None)
+    if base is None:
+        base = slug(" ".join(m["description"].split()[:2]))
+    if m["node"].startswith("bluez_input."):
+        return base + "-bt"
+    return base + ("-usb" if base not in {"internal", "q2u", "headset", "boya"} and "usb" in m["node"] else "")
+
+
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "mic"
 
@@ -83,14 +99,14 @@ def slug(text):
 def pick(mics_arg):
     have = sources()
     if not mics_arg:
-        return [dict(m, label=slug(m["description"])) for m in have]
+        return [dict(m, label=label_for(m)) for m in have]
     chosen = []
     for spec in mics_arg:
         label, _, needle = spec.partition("=") if "=" in spec else (None, "", spec)
         hits = [m for m in have if needle.lower() in (m["node"] + " " + m["description"]).lower()]
         if len(hits) != 1:
             sys.exit(f"--mic {spec!r} matches {len(hits)} inputs; use --list and a more specific name")
-        chosen.append(dict(hits[0], label=label or slug(hits[0]["description"])))
+        chosen.append(dict(hits[0], label=label or label_for(hits[0])))
     return chosen
 
 
@@ -170,22 +186,23 @@ class Recorder(QWidget):
         self.manifest_path = out / "manifest.json"
         self.manifest = json.loads(self.manifest_path.read_text()) if self.manifest_path.exists() else {
             "created": datetime.now().astimezone().isoformat(timespec="seconds"), "takes": {}}
-        # One session can be filled one mic at a time (a pass per mic): mics and takes merge.
-        self.manifest.setdefault("mics", {}).update(
-            {m["label"]: {k: m[k] for k in ("node", "description", "channels", "spec", "port")} for m in mics})
-        self.start_gains = gains()
-        self.manifest.setdefault("gains_at_start", {}).update(
-            {m["label"]: self.start_gains.get(m["node"]) for m in mics})
-        self._save()
+        self.manifest.setdefault("mics", {}); self.manifest.setdefault("gains_at_start", {})
         self.procs, self.started = [], None
-        self.i = next((k for k, it in enumerate(items) if not self._done(it["id"])), len(items) - 1)
-
-        self.setWindowTitle("ASR input-chain benchmark recorder: " + ", ".join(m["label"] for m in mics))
-        self.resize(1100, 520)
+        self.setWindowTitle("ASR input-chain benchmark recorder")
+        self.resize(1100, 560)
         lay = QVBoxLayout(self)
-        names = " + ".join(m["label"].upper() for m in mics)
-        how = " · ".join(placement(m) for m in mics)
-        self.banner = QLabel(f"MIC: {names}   —   {how}")
+        row = QHBoxLayout()
+        row.addWidget(QLabel("Microphone:"))
+        self.picker = QComboBox(); self.picker.setFont(QFont("Sans", 12))
+        self.picker.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.picker.activated.connect(self._picked)
+        row.addWidget(self.picker, 1)
+        rescan = QPushButton("Rescan"); rescan.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        rescan.setToolTip("Look for mics plugged in or paired since the window opened")
+        rescan.clicked.connect(self._fill_picker)
+        row.addWidget(rescan)
+        lay.addLayout(row)
+        self.banner = QLabel()
         self.banner.setFont(QFont("Sans", 20, QFont.Weight.Bold)); self.banner.setWordWrap(True)
         self.banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.banner.setStyleSheet("background: #1f4e8c; color: white; padding: 10px; border-radius: 6px")
@@ -200,8 +217,44 @@ class Recorder(QWidget):
         self.help.setStyleSheet("color: #888")
         for w in (self.count, self.text, self.state, self.result, self.help):
             lay.addWidget(w)
-        lay.setStretch(1, 1)
+        lay.setStretch(2, 1)
         self.timer = QTimer(self); self.timer.timeout.connect(self._tick)
+        self._fill_picker(select=mics[0]["node"] if mics else None)
+
+    # -- the mic of this pass
+    def _progress(self, label):
+        n = sum(1 for it in self.items if label in self.manifest["takes"].get(it["id"], {}).get("mics", {}))
+        return f"{n}/{len(self.items)}"
+
+    def _fill_picker(self, select=None):
+        if self.procs:
+            return
+        current = select or (self.mics[0]["node"] if self.mics else None)
+        self.choices = [dict(m, label=label_for(m)) for m in sources()]
+        self.picker.clear()
+        for m in self.choices:
+            self.picker.addItem(f"{m['label'].upper()}   {self._progress(m['label'])}   ·   {m['description']}", m["node"])
+        idx = max(0, self.picker.findData(current)) if current else 0
+        if self.choices:
+            self.picker.setCurrentIndex(idx)
+            self._use(self.choices[idx])
+
+    def _picked(self, idx):
+        if self.procs:
+            return
+        self.picker.setCurrentIndex(idx)
+        self._use(self.choices[idx])
+        self.setFocus()
+
+    def _use(self, mic):
+        """Make `mic` the one this pass records; record its details and gain in the manifest."""
+        self.mics = [mic]
+        self.manifest["mics"][mic["label"]] = {k: mic[k] for k in ("node", "description", "channels", "spec", "port")}
+        self.start_gains = gains()
+        self.manifest["gains_at_start"].setdefault(mic["label"], self.start_gains.get(mic["node"]))
+        self._save()
+        self.banner.setText(f"MIC: {mic['label'].upper()}   —   {placement(mic)}")
+        self.i = next((k for k, it in enumerate(self.items) if not self._done(it["id"])), len(self.items) - 1)
         self._show()
 
     # -- helpers
@@ -311,6 +364,8 @@ class Recorder(QWidget):
             take["mics"][m["label"]] = r
         self.manifest["takes"][it["id"]] = take
         self._save()
+        self.picker.setItemText(max(0, self.picker.findData(self.mics[0]["node"])), f"{self.mics[0]['label'].upper()}   "
+                                f"{self._progress(self.mics[0]['label'])}   ·   {self.mics[0]['description']}")
         bad = any(take["mics"][m["label"]][k] for m in self.mics for k in ("clipped", "too_quiet", "gain_changed"))
         if not bad and self.i < len(self.items) - 1:
             self.i += 1
@@ -319,7 +374,7 @@ class Recorder(QWidget):
                 {"mics": {m["label"]: take["mics"][m["label"]] for m in self.mics}}))
         else:
             self._show("Check the warning below; R to redo, → to keep it and go on." if bad else
-                       "All done. Close the window.")
+                       "This mic is done. Pick the next mic in the list at the top (Rescan after plugging one in).")
 
     def _discard(self):
         if self.procs:
@@ -388,9 +443,7 @@ def main():
         for m in sources():
             print(f"{m['node']}\n    {m['description']} · {m['spec']} · port {m['port']}")
         return 0
-    mics = pick(a.mic)
-    if not mics:
-        sys.exit("no hardware inputs found")
+    mics = pick(a.mic)[:1] if a.mic else []     # the window's picker chooses; --mic preselects one
     if len({m["label"] for m in mics}) != len(mics):
         sys.exit("two mics have the same label; name them with --mic LABEL=NAME")
     data = json.loads(Path(a.sentences).read_text())

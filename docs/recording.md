@@ -3,9 +3,12 @@
 `recorder/record.py` (PyQt6, PipeWire; standard library otherwise; run with the system
 `/usr/bin/python3`, which has `python3-pyqt6`).
 
-- **One mic at a time (recommended; found 2026-12-08).** Run a full pass per mic with a single
-  `--mic` and the same `--session`; passes merge into one `manifest.json` (a sentence counts as
-  done per mic). Simultaneous capture (below) works in principle, but on the test laptop the USB
+- **One mic at a time (recommended; found 2026-12-08).** Pick the mic in the list at the top of
+  the window (it shows each mic's progress, e.g. `Q2U 7/16`; **Rescan** after plugging in or pairing
+  one). Every pass goes into the same session `manifest.json`; a sentence counts as done per mic.
+  Labels are short and stable (`label_for`): `internal`, `q2u`, `headset` (ATH), `jabra`, others
+  from their name with `-usb`, and `-bt` for a Bluetooth input, so one headset wired and over
+  Bluetooth stays two mics. `--mic` only preselects one. Simultaneous capture (below) works in principle, but on the test laptop the USB
   headset intermittently delivered silence (noise floor, about −73 dBFS) while another mic recorded
   at the same time, and worked alone. `pw-top` showed it running as a follower of the internal
   mic's driver. Not resolved; sequential passes avoid it. The cost: mic-vs-mic differences include
