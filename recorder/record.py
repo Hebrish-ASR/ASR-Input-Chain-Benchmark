@@ -63,7 +63,8 @@ ROOM = {"id": "room", "kind": "room", "text": "Room tone: stay quiet for 5 secon
 PLACEMENT = [(("internal", "laptop", "pci"), "laptop mic: sit at your normal distance from the laptop"),
              (("headset", "ath", "yealink", "jabra", "evolve"), "headset: wear it, mic boom at your mouth"),
              (("q2u", "handheld", "dynamic"), "hold it up to your mouth"),
-             (("lav", "lapel"), "clip it to your collar"),
+             (("lav", "lapel", "ulanzi", "wm10"), "clip it to your collar"),
+             (("conference", "speakerphone"), "on the desk where it sits for a call, at your usual sitting distance"),
              (("at2020", "condenser"), "condenser on a stand: about a hand's width from your mouth, slightly off-axis; 48V phantom on")]
 
 
@@ -91,9 +92,15 @@ def sources():
 # XLR mics come through an audio interface, which names the device; the mic is mapped here
 # (2026-12-08: an AT2020 on an Alctron XU-2MK3). Another mic on the same interface: --label.
 LABELS = [(("pci", "internal"), "internal"), (("q2u",), "q2u"), (("ath-m",), "headset"),
-          (("boya", "by-cm"), "boya"), (("alctron", "xu-2mk3"), "at2020")]
+          (("boya", "by-cm"), "boya"), (("alctron", "xu-2mk3"), "at2020"),
+          (("um02",), "um02-conference"),
+          # generic chipset name; on 2026-12-08 the only Jieli device was the Ulanzi WM-10 receiver
+          (("jieli",), "ulanzi-wm10"), (("sc230",), "sc230-speakerphone")]
 # label -> (microphone, audio interface): written into the manifest's mic entry as parametric data
 INTERFACE_MICS = {"at2020": ("Audio-Technica AT2020", "Alctron XU-2MK3")}
+# label -> extra facts written into the manifest's mic entry (inventory asset ids are the owner's own)
+MIC_FACTS = {"ulanzi-wm10": {"mic": "Ulanzi WM-10 wireless lavalier (USB-C receiver)", "form": "lavalier", "link": "2.4 GHz wireless to its USB receiver", "inventory_asset": "000-012"},
+             "um02-conference": {"mic": "UM02 USB conference microphone", "form": "conference", "inventory_asset": "007-194"}}
 
 
 def label_for(m):
@@ -105,7 +112,7 @@ def label_for(m):
         base = slug(" ".join(m["description"].split()[:2]))
     if m["node"].startswith("bluez_input."):
         return base + "-bt"
-    return base + ("-usb" if base not in {"internal", "q2u", "headset", "boya", "at2020"} and "usb" in m["node"] else "")
+    return base + ("-usb" if base not in {"internal", "q2u", "headset", "boya", "at2020", "um02-conference", "sc230-speakerphone", "ulanzi-wm10"} and "usb" in m["node"] else "")
 
 
 def slug(text):
@@ -299,6 +306,7 @@ class Recorder(QWidget):
         self.manifest["mics"][mic["label"]] = {k: mic[k] for k in ("node", "description", "channels", "spec", "port")}
         if mic["label"] in INTERFACE_MICS:
             self.manifest["mics"][mic["label"]].update(zip(("mic", "interface"), INTERFACE_MICS[mic["label"]]))
+        self.manifest["mics"][mic["label"]].update(MIC_FACTS.get(mic["label"], {}))
         self.start_gains = gains()
         self.manifest["gains_at_start"].setdefault(mic["label"], self.start_gains.get(mic["node"]))
         self._save()

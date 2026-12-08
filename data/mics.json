@@ -1,0 +1,400 @@
+{
+ "session": "2026-12-08",
+ "note": "Typed by hand from the speaker's inventory and the device names; one entry per recorded pass.",
+ "mics": {
+  "internal": {
+   "mic": "Laptop built-in microphone array",
+   "category": "built-in (laptop)",
+   "connection": "built-in",
+   "intended_use": "general",
+   "notes": "Business laptop, array behind the screen bezel; sat at normal distance.",
+   "in_benchmark": true,
+   "device_name": "Laptop internal mic (fallback)",
+   "native_format": "s32le 2ch 48000Hz",
+   "rrp": null
+  },
+  "phone": {
+   "mic": "OnePlus Nord 3 5G bottom microphone",
+   "category": "built-in (phone)",
+   "connection": "built-in",
+   "intended_use": "general",
+   "notes": "Recorded in the Hebrish capture app (Android WebView), 48 kHz 16-bit.",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 449,
+    "currency": "EUR",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (the phone, not the mic)"
+   }
+  },
+  "ath-m20x-sts": {
+   "mic": "Audio-Technica ATH-M20x StreamSet",
+   "category": "headset (wired)",
+   "connection": "USB",
+   "intended_use": "podcasting and streaming",
+   "pickup": "boom, cardioid condenser",
+   "in_benchmark": true,
+   "device_name": "ATH-M20xSTS",
+   "native_format": "s24le 1ch 48000Hz",
+   "rrp": {
+    "amount": 99,
+    "currency": "USD",
+    "confidence": "high",
+    "source": "Digital Trends, 2026-08-27 launch coverage"
+   }
+  },
+  "samson-q2u": {
+   "mic": "Samson Q2U",
+   "category": "handheld dynamic",
+   "connection": "USB",
+   "intended_use": "podcasting and streaming",
+   "pickup": "cardioid dynamic",
+   "notes": "Held at the mouth.",
+   "in_benchmark": true,
+   "device_name": "Q2U handheld mic with XLR",
+   "native_format": "s16le 2ch 48000Hz",
+   "rrp": {
+    "amount": 59.99,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)"
+   }
+  },
+  "at2020": {
+   "mic": "Audio-Technica AT2020",
+   "category": "studio condenser",
+   "connection": "XLR via audio interface (Alctron XU-2MK3, 48V phantom)",
+   "intended_use": "podcasting and streaming",
+   "pickup": "cardioid condenser",
+   "notes": "On a stand about a hand's width away, slightly off-axis.",
+   "in_benchmark": true,
+   "device_name": "Alctron XU-2MK3",
+   "native_format": "s24le 2ch 48000Hz",
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)",
+    "note": "XLR version; interface not included"
+   }
+  },
+  "at2020-clipped-1": {
+   "mic": "Audio-Technica AT2020",
+   "category": "studio condenser",
+   "connection": "XLR via audio interface",
+   "intended_use": "podcasting and streaming",
+   "notes": "Interface gain far too high: speech clipped. Kept as clipping examples.",
+   "in_benchmark": false,
+   "device_name": "Alctron XU-2MK3",
+   "native_format": "s24le 2ch 48000Hz",
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)",
+    "note": "XLR version; interface not included"
+   }
+  },
+  "at2020-clipped-2": {
+   "mic": "Audio-Technica AT2020",
+   "category": "studio condenser",
+   "connection": "XLR via audio interface",
+   "intended_use": "podcasting and streaming",
+   "notes": "Interface gain far too high: speech clipped. Kept as clipping examples.",
+   "in_benchmark": false,
+   "device_name": "Alctron XU-2MK3",
+   "native_format": "s24le 2ch 48000Hz",
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)",
+    "note": "XLR version; interface not included"
+   }
+  },
+  "yealink-bh70-dongle": {
+   "mic": "Yealink BH70",
+   "category": "headset (Bluetooth)",
+   "connection": "Bluetooth via USB dongle (BT50)",
+   "intended_use": "office calls and dictation",
+   "pickup": "boom",
+   "in_benchmark": true,
+   "device_name": "Yealink BH70 Headset",
+   "native_format": "s16le 1ch 32000Hz",
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "reseller-listed MSRP (SHI, VoIP Supply), mono UC kit",
+    "note": "street price about USD 100-120"
+   }
+  },
+  "yealink-bh70-bt": {
+   "mic": "Yealink BH70",
+   "category": "headset (Bluetooth)",
+   "connection": "Bluetooth direct to laptop (HFP)",
+   "intended_use": "office calls and dictation",
+   "pickup": "boom",
+   "in_benchmark": true,
+   "device_name": "BH70",
+   "native_format": "float32le 1ch 48000Hz",
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "reseller-listed MSRP (SHI, VoIP Supply), mono UC kit",
+    "note": "street price about USD 100-120"
+   }
+  },
+  "yealink-bh71-dongle": {
+   "mic": "Yealink BH71 Pro",
+   "category": "headset (Bluetooth)",
+   "connection": "Bluetooth via USB dongle (BT51A)",
+   "intended_use": "office calls and dictation",
+   "pickup": "boom",
+   "in_benchmark": true,
+   "device_name": "Yealink BT51",
+   "native_format": "s16le 1ch 16000Hz",
+   "rrp": {
+    "amount": 189,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)"
+   }
+  },
+  "yealink-bh71-bt": {
+   "mic": "Yealink BH71 Pro",
+   "category": "headset (Bluetooth)",
+   "connection": "Bluetooth direct to laptop (HFP)",
+   "intended_use": "office calls and dictation",
+   "pickup": "boom",
+   "in_benchmark": true,
+   "device_name": "Yealink BH71",
+   "native_format": "s16le 1ch 16000Hz",
+   "rrp": {
+    "amount": 189,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)"
+   }
+  },
+  "acer-usbc-headset": {
+   "mic": "Acer OHW325 USB headset",
+   "category": "headset (wired)",
+   "connection": "USB-C",
+   "intended_use": "office calls and dictation",
+   "notes": "Reports itself as 'SC230'.",
+   "in_benchmark": true,
+   "device_name": "SC230",
+   "native_format": "s16le 1ch 48000Hz",
+   "rrp": null,
+   "rrp_note": "no credible list price found (2026-12-08 search)"
+  },
+  "eksa-h27": {
+   "mic": "EKSA H27",
+   "category": "headset (wired)",
+   "connection": "USB",
+   "intended_use": "office calls and dictation",
+   "pickup": "boom",
+   "in_benchmark": true,
+   "device_name": "EKSA H27",
+   "native_format": "s16le 2ch 48000Hz",
+   "rrp": {
+    "amount": 66.99,
+    "currency": "USD",
+    "confidence": "low",
+    "source": "third-party Newegg listing, not an RRP"
+   }
+  },
+  "jabra-evolve30ii": {
+   "mic": "Jabra Evolve 30 II",
+   "category": "headset (wired)",
+   "connection": "USB",
+   "intended_use": "office calls and dictation",
+   "pickup": "boom",
+   "in_benchmark": true,
+   "device_name": "Jabra Evolve2 (USB)",
+   "native_format": null,
+   "rrp": {
+    "amount": 160,
+    "currency": "AUD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)"
+   }
+  },
+  "jabra-speak510": {
+   "mic": "Jabra Speak 510",
+   "category": "speakerphone",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "pickup": "omnidirectional",
+   "notes": "Device delivers 16 kHz.",
+   "in_benchmark": true,
+   "device_name": "Jabra SPEAK 510",
+   "native_format": "s16le 1ch 16000Hz",
+   "rrp": {
+    "amount": 149.95,
+    "currency": "USD",
+    "confidence": "high",
+    "source": "Jabra press release, 2013-01-22"
+   }
+  },
+  "lepist-le2103": {
+   "mic": "Lepist LE2103",
+   "category": "speakerphone",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "pickup": "omnidirectional",
+   "in_benchmark": true,
+   "device_name": "LEPIST LE2103",
+   "native_format": "s16le 1ch 48000Hz",
+   "rrp": null,
+   "rrp_note": "no credible list price found (2026-12-08 search)"
+  },
+  "emeet-officecore-m1a": {
+   "mic": "EMEET OfficeCore M1A",
+   "category": "speakerphone",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "pickup": "omnidirectional",
+   "notes": "Hardware noise suppression: output is digital silence between words.",
+   "in_benchmark": true,
+   "device_name": "EMEET OfficeCore M1A",
+   "native_format": "s16le 1ch 48000Hz",
+   "rrp": {
+    "amount": 69.99,
+    "currency": "USD",
+    "confidence": "high",
+    "source": "EMEET store"
+   }
+  },
+  "um02-conference": {
+   "mic": "UM02 USB conference microphone",
+   "category": "conference puck",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "pickup": "omnidirectional",
+   "notes": "100 Hz-16 kHz rated.",
+   "in_benchmark": true,
+   "device_name": "UM02",
+   "native_format": "s16le 1ch 48000Hz",
+   "rrp": null,
+   "rrp_note": "no credible list price found (2026-12-08 search)"
+  },
+  "atr4697-usb": {
+   "mic": "Audio-Technica ATR4697-USB",
+   "category": "boundary",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "pickup": "omnidirectional boundary",
+   "in_benchmark": true,
+   "device_name": "ATR4697-USB",
+   "native_format": "s16le 1ch 48000Hz",
+   "rrp": {
+    "amount": 39,
+    "currency": "USD",
+    "confidence": "low",
+    "source": "current retail (Sweetwater, Best Buy); launch price unconfirmed"
+   }
+  },
+  "atr4750-usb": {
+   "mic": "Audio-Technica ATR4750-USB",
+   "category": "gooseneck",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "pickup": "omnidirectional condenser",
+   "in_benchmark": true,
+   "device_name": "ATR4750-USB",
+   "native_format": "s16le 1ch 48000Hz",
+   "rrp": {
+    "amount": 35,
+    "currency": "USD",
+    "confidence": "low",
+    "source": "Audio-Technica US and retailers (search snippets)",
+    "note": "USD 24.99 in the Hebrish microphone database was not confirmed"
+   }
+  },
+  "ugreen-cm564": {
+   "mic": "UGREEN CM564 USB gooseneck microphone",
+   "category": "gooseneck",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "notes": "USB chip reports 'UGREEN CM564'.",
+   "in_benchmark": true,
+   "device_name": "UGREEN CM564 USB Audio",
+   "native_format": "s16le 1ch 48000Hz",
+   "rrp": {
+    "amount": 39.99,
+    "currency": "GBP",
+    "confidence": "medium",
+    "source": "UGREEN UK (item no. 90416); no USD price found"
+   }
+  },
+  "maono-lav-usb": {
+   "mic": "Maono USB lavalier",
+   "category": "lavalier (wired)",
+   "connection": "USB",
+   "intended_use": "video and content creation",
+   "pickup": "omnidirectional",
+   "notes": "Clipped to the collar.",
+   "in_benchmark": true,
+   "device_name": "Maono Elf",
+   "native_format": "s24le 2ch 48000Hz",
+   "rrp": null,
+   "rrp_note": "no credible list price found (2026-12-08 search)"
+  },
+  "ulanzi-wm10": {
+   "mic": "Ulanzi WM-10",
+   "category": "lavalier (wireless)",
+   "connection": "2.4 GHz wireless to USB-C receiver",
+   "intended_use": "video and content creation",
+   "pickup": "omnidirectional",
+   "notes": "Clipped to the collar.",
+   "in_benchmark": true,
+   "device_name": "USB Composite Device",
+   "native_format": "s16le 1ch 48000Hz",
+   "rrp": null,
+   "rrp_note": "no credible list price found (2026-12-08 search)"
+  },
+  "saramonic-btw-bt": {
+   "mic": "Saramonic BTW",
+   "category": "lavalier (wireless)",
+   "connection": "Bluetooth direct to laptop",
+   "intended_use": "video and content creation",
+   "notes": "Wireless clip-on mic paired over Bluetooth.",
+   "in_benchmark": true,
+   "device_name": "Saramonic BTW",
+   "native_format": "float32le 1ch 48000Hz",
+   "rrp": {
+    "amount": 79,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "retailer listings; Saramonic store snippet showed USD 70"
+   }
+  },
+  "um02-partial": {
+   "mic": "UM02 USB conference microphone",
+   "category": "conference puck",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "notes": "Abandoned start; see um02-conference.",
+   "in_benchmark": false,
+   "device_name": "UM02",
+   "native_format": "s16le 1ch 48000Hz",
+   "rrp": null
+  }
+ },
+ "pending": [
+  {
+   "mic": "Poly Voyager 5200",
+   "category": "headset (Bluetooth)",
+   "note": "To record when found."
+  }
+ ],
+ "out_of_scope": [
+  {
+   "mic": "Nothing Ear (a)",
+   "note": "Earbuds, never intended for dictation."
+  }
+ ]
+}

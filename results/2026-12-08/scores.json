@@ -1,0 +1,946 @@
+{
+ "session": "2026-12-08",
+ "models": [
+  "Hebrish/Sabich-Rolling",
+  "nvidia/parakeet-tdt-0.6b-v2"
+ ],
+ "mics": {
+  "acer-usbc-headset": {
+   "mic_model": "Acer OHW325 USB headset",
+   "category": "headset (wired)",
+   "connection": "USB-C",
+   "intended_use": "office calls and dictation",
+   "in_benchmark": true,
+   "rrp": null,
+   "speech_dbfs": -30.9,
+   "snr_db": 47.1,
+   "bandwidth_hz": 6304,
+   "room_floor_dbfs": -78.0,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 0.7,
+     "ci95": [
+      0.0,
+      1.7
+     ],
+     "deviation": 0.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 5.4,
+     "ci95": [
+      1.4,
+      10.3
+     ],
+     "deviation": 3.1
+    }
+   }
+  },
+  "at2020": {
+   "mic_model": "Audio-Technica AT2020",
+   "category": "studio condenser",
+   "connection": "XLR via audio interface (Alctron XU-2MK3, 48V phantom)",
+   "intended_use": "podcasting and streaming",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)",
+    "note": "XLR version; interface not included"
+   },
+   "speech_dbfs": -20.1,
+   "snr_db": 34.7,
+   "bandwidth_hz": 7312,
+   "room_floor_dbfs": -54.8,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 0.7,
+     "ci95": [
+      0.0,
+      1.7
+     ],
+     "deviation": 0.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 6.7,
+     "ci95": [
+      2.5,
+      11.3
+     ],
+     "deviation": 4.4
+    }
+   }
+  },
+  "at2020-clipped-1": {
+   "mic_model": "Audio-Technica AT2020",
+   "category": "studio condenser",
+   "connection": "XLR via audio interface",
+   "intended_use": "podcasting and streaming",
+   "in_benchmark": false,
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)",
+    "note": "XLR version; interface not included"
+   },
+   "speech_dbfs": -3.4,
+   "snr_db": 32.7,
+   "bandwidth_hz": 9632,
+   "room_floor_dbfs": -36.1,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 15,
+     "wer": 0.5,
+     "ci95": [
+      0.0,
+      1.6
+     ],
+     "deviation": 0.5
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 15,
+     "wer": 0.5,
+     "ci95": [
+      0.0,
+      1.6
+     ],
+     "deviation": 1.0
+    }
+   }
+  },
+  "at2020-clipped-2": {
+   "mic_model": "Audio-Technica AT2020",
+   "category": "studio condenser",
+   "connection": "XLR via audio interface",
+   "intended_use": "podcasting and streaming",
+   "in_benchmark": false,
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)",
+    "note": "XLR version; interface not included"
+   },
+   "speech_dbfs": -3.8,
+   "snr_db": 29.1,
+   "bandwidth_hz": 9679,
+   "room_floor_dbfs": -32.9,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.3,
+     "ci95": [
+      0.3,
+      2.6
+     ],
+     "deviation": 1.0
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 5.0,
+     "ci95": [
+      1.0,
+      9.8
+     ],
+     "deviation": 3.7
+    }
+   }
+  },
+  "ath-m20x-sts": {
+   "mic_model": "Audio-Technica ATH-M20x StreamSet",
+   "category": "headset (wired)",
+   "connection": "USB",
+   "intended_use": "podcasting and streaming",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 99,
+    "currency": "USD",
+    "confidence": "high",
+    "source": "Digital Trends, 2026-08-27 launch coverage"
+   },
+   "speech_dbfs": -17.8,
+   "snr_db": 45.5,
+   "bandwidth_hz": 4323,
+   "room_floor_dbfs": -63.2,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 2.0,
+     "ci95": [
+      0.7,
+      3.7
+     ],
+     "deviation": 1.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 6.0,
+     "ci95": [
+      1.8,
+      11.0
+     ],
+     "deviation": 4.4
+    }
+   }
+  },
+  "atr4697-usb": {
+   "mic_model": "Audio-Technica ATR4697-USB",
+   "category": "boundary",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 39,
+    "currency": "USD",
+    "confidence": "low",
+    "source": "current retail (Sweetwater, Best Buy); launch price unconfirmed"
+   },
+   "speech_dbfs": -25.5,
+   "snr_db": 14.5,
+   "bandwidth_hz": 3943,
+   "room_floor_dbfs": -40.0,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.0,
+     "ci95": [
+      0.0,
+      2.0
+     ],
+     "deviation": 0.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 4.3,
+     "ci95": [
+      1.4,
+      7.7
+     ],
+     "deviation": 4.4
+    }
+   }
+  },
+  "atr4750-usb": {
+   "mic_model": "Audio-Technica ATR4750-USB",
+   "category": "gooseneck",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 35,
+    "currency": "USD",
+    "confidence": "low",
+    "source": "Audio-Technica US and retailers (search snippets)",
+    "note": "USD 24.99 in the Hebrish microphone database was not confirmed"
+   },
+   "speech_dbfs": -18.0,
+   "snr_db": 22.4,
+   "bandwidth_hz": 8056,
+   "room_floor_dbfs": -40.4,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 0.7,
+     "ci95": [
+      0.0,
+      1.7
+     ],
+     "deviation": 0.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 4.7,
+     "ci95": [
+      1.0,
+      9.0
+     ],
+     "deviation": 4.4
+    }
+   }
+  },
+  "eksa-h27": {
+   "mic_model": "EKSA H27",
+   "category": "headset (wired)",
+   "connection": "USB",
+   "intended_use": "office calls and dictation",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 66.99,
+    "currency": "USD",
+    "confidence": "low",
+    "source": "third-party Newegg listing, not an RRP"
+   },
+   "speech_dbfs": -25.6,
+   "snr_db": 41.2,
+   "bandwidth_hz": 5466,
+   "room_floor_dbfs": -66.7,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 0.7,
+     "ci95": [
+      0.0,
+      1.7
+     ],
+     "deviation": 0.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 9.0,
+     "ci95": [
+      3.7,
+      14.9
+     ],
+     "deviation": 7.5
+    }
+   }
+  },
+  "emeet-officecore-m1a": {
+   "mic_model": "EMEET OfficeCore M1A",
+   "category": "speakerphone",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 69.99,
+    "currency": "USD",
+    "confidence": "high",
+    "source": "EMEET store"
+   },
+   "speech_dbfs": -22.5,
+   "snr_db": 65.7,
+   "bandwidth_hz": 2783,
+   "room_floor_dbfs": -88.2,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 0.7,
+     "ci95": [
+      0.0,
+      1.7
+     ],
+     "deviation": 0.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 4.0,
+     "ci95": [
+      0.9,
+      7.7
+     ],
+     "deviation": 5.4
+    }
+   }
+  },
+  "internal": {
+   "mic_model": "Laptop built-in microphone array",
+   "category": "built-in (laptop)",
+   "connection": "built-in",
+   "intended_use": "general",
+   "in_benchmark": true,
+   "rrp": null,
+   "speech_dbfs": -25.6,
+   "snr_db": 23.5,
+   "bandwidth_hz": 20736,
+   "room_floor_dbfs": -49.1,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 4.7,
+     "ci95": [
+      0.3,
+      12.8
+     ],
+     "deviation": 4.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 8.4,
+     "ci95": [
+      2.3,
+      17.2
+     ],
+     "deviation": 7.8
+    }
+   }
+  },
+  "jabra-evolve30ii": {
+   "mic_model": "Jabra Evolve 30 II",
+   "category": "headset (wired)",
+   "connection": "USB",
+   "intended_use": "office calls and dictation",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 160,
+    "currency": "AUD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)"
+   },
+   "speech_dbfs": -32.5,
+   "snr_db": 44.9,
+   "bandwidth_hz": 5290,
+   "room_floor_dbfs": -77.3,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 4.0,
+     "ci95": [
+      0.0,
+      11.8
+     ],
+     "deviation": 3.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 9.4,
+     "ci95": [
+      3.0,
+      18.5
+     ],
+     "deviation": 8.1
+    }
+   }
+  },
+  "jabra-speak510": {
+   "mic_model": "Jabra Speak 510",
+   "category": "speakerphone",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 149.95,
+    "currency": "USD",
+    "confidence": "high",
+    "source": "Jabra press release, 2013-01-22"
+   },
+   "speech_dbfs": -17.1,
+   "snr_db": 30.9,
+   "bandwidth_hz": 3468,
+   "room_floor_dbfs": -48.1,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 0.7,
+     "ci95": [
+      0.0,
+      1.6
+     ],
+     "deviation": 0.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 5.7,
+     "ci95": [
+      1.3,
+      10.9
+     ],
+     "deviation": 4.1
+    }
+   }
+  },
+  "lepist-le2103": {
+   "mic_model": "Lepist LE2103",
+   "category": "speakerphone",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "in_benchmark": true,
+   "rrp": null,
+   "speech_dbfs": -6.9,
+   "snr_db": 10.4,
+   "bandwidth_hz": 2806,
+   "room_floor_dbfs": -17.3,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.0,
+     "ci95": [
+      0.0,
+      2.3
+     ],
+     "deviation": 0.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 6.0,
+     "ci95": [
+      2.3,
+      10.4
+     ],
+     "deviation": 4.1
+    }
+   }
+  },
+  "maono-lav-usb": {
+   "mic_model": "Maono USB lavalier",
+   "category": "lavalier (wired)",
+   "connection": "USB",
+   "intended_use": "video and content creation",
+   "in_benchmark": true,
+   "rrp": null,
+   "speech_dbfs": -22.2,
+   "snr_db": 15.2,
+   "bandwidth_hz": 4013,
+   "room_floor_dbfs": -37.5,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.0,
+     "ci95": [
+      0.0,
+      2.0
+     ],
+     "deviation": 0.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 4.7,
+     "ci95": [
+      1.3,
+      8.8
+     ],
+     "deviation": 4.7
+    }
+   }
+  },
+  "phone": {
+   "mic_model": "OnePlus Nord 3 5G bottom microphone",
+   "category": "built-in (phone)",
+   "connection": "built-in",
+   "intended_use": "general",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 449,
+    "currency": "EUR",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (the phone, not the mic)"
+   },
+   "speech_dbfs": -17.9,
+   "snr_db": 34.2,
+   "bandwidth_hz": 3867,
+   "room_floor_dbfs": null,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 0.7,
+     "ci95": [
+      0.0,
+      1.6
+     ],
+     "deviation": 0.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 5.0,
+     "ci95": [
+      1.0,
+      9.8
+     ],
+     "deviation": 3.1
+    }
+   }
+  },
+  "samson-q2u": {
+   "mic_model": "Samson Q2U",
+   "category": "handheld dynamic",
+   "connection": "USB",
+   "intended_use": "podcasting and streaming",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 59.99,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)"
+   },
+   "speech_dbfs": -18.8,
+   "snr_db": 21.5,
+   "bandwidth_hz": 5671,
+   "room_floor_dbfs": -40.3,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.0,
+     "ci95": [
+      0.0,
+      2.0
+     ],
+     "deviation": 0.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 6.4,
+     "ci95": [
+      2.4,
+      11.0
+     ],
+     "deviation": 5.8
+    }
+   }
+  },
+  "saramonic-btw-bt": {
+   "mic_model": "Saramonic BTW",
+   "category": "lavalier (wireless)",
+   "connection": "Bluetooth direct to laptop",
+   "intended_use": "video and content creation",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 79,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "retailer listings; Saramonic store snippet showed USD 70"
+   },
+   "speech_dbfs": -13.6,
+   "snr_db": 15.6,
+   "bandwidth_hz": 3046,
+   "room_floor_dbfs": -29.2,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.7,
+     "ci95": [
+      0.0,
+      3.7
+     ],
+     "deviation": 1.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 10.7,
+     "ci95": [
+      4.6,
+      17.7
+     ],
+     "deviation": 11.2
+    }
+   }
+  },
+  "ugreen-cm564": {
+   "mic_model": "UGREEN CM564 USB gooseneck microphone",
+   "category": "gooseneck",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 39.99,
+    "currency": "GBP",
+    "confidence": "medium",
+    "source": "UGREEN UK (item no. 90416); no USD price found"
+   },
+   "speech_dbfs": -25.7,
+   "snr_db": 29.0,
+   "bandwidth_hz": 6955,
+   "room_floor_dbfs": -54.7,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.0,
+     "ci95": [
+      0.0,
+      2.2
+     ],
+     "deviation": 0.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 6.4,
+     "ci95": [
+      2.6,
+      10.7
+     ],
+     "deviation": 6.1
+    }
+   }
+  },
+  "ulanzi-wm10": {
+   "mic_model": "Ulanzi WM-10",
+   "category": "lavalier (wireless)",
+   "connection": "2.4 GHz wireless to USB-C receiver",
+   "intended_use": "video and content creation",
+   "in_benchmark": true,
+   "rrp": null,
+   "speech_dbfs": -25.2,
+   "snr_db": 29.8,
+   "bandwidth_hz": 4241,
+   "room_floor_dbfs": -55.0,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.0,
+     "ci95": [
+      0.0,
+      2.6
+     ],
+     "deviation": 0.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 5.4,
+     "ci95": [
+      1.0,
+      10.3
+     ],
+     "deviation": 3.4
+    }
+   }
+  },
+  "um02-conference": {
+   "mic_model": "UM02 USB conference microphone",
+   "category": "conference puck",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "in_benchmark": true,
+   "rrp": null,
+   "speech_dbfs": -22.9,
+   "snr_db": 17.1,
+   "bandwidth_hz": 3954,
+   "room_floor_dbfs": -40.0,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 0.7,
+     "ci95": [
+      0.0,
+      1.7
+     ],
+     "deviation": 0.3
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 5.7,
+     "ci95": [
+      1.4,
+      10.6
+     ],
+     "deviation": 4.1
+    }
+   }
+  },
+  "um02-partial": {
+   "mic_model": "UM02 USB conference microphone",
+   "category": "conference puck",
+   "connection": "USB",
+   "intended_use": "conference rooms and calls",
+   "in_benchmark": false,
+   "rrp": null,
+   "speech_dbfs": -23.3,
+   "snr_db": 17.0,
+   "bandwidth_hz": 4148,
+   "room_floor_dbfs": -40.3,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 5,
+     "wer": 19.0,
+     "ci95": [
+      0.0,
+      60.0
+     ],
+     "deviation": 19.0
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 5,
+     "wer": 19.0,
+     "ci95": [
+      0.0,
+      60.0
+     ],
+     "deviation": 19.0
+    }
+   }
+  },
+  "yealink-bh70-bt": {
+   "mic_model": "Yealink BH70",
+   "category": "headset (Bluetooth)",
+   "connection": "Bluetooth direct to laptop (HFP)",
+   "intended_use": "office calls and dictation",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "reseller-listed MSRP (SHI, VoIP Supply), mono UC kit",
+    "note": "street price about USD 100-120"
+   },
+   "speech_dbfs": -16.9,
+   "snr_db": 39.7,
+   "bandwidth_hz": 3697,
+   "room_floor_dbfs": -56.5,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 3.0,
+     "ci95": [
+      1.0,
+      5.4
+     ],
+     "deviation": 2.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 8.7,
+     "ci95": [
+      2.6,
+      15.5
+     ],
+     "deviation": 7.8
+    }
+   }
+  },
+  "yealink-bh70-dongle": {
+   "mic_model": "Yealink BH70",
+   "category": "headset (Bluetooth)",
+   "connection": "Bluetooth via USB dongle (BT50)",
+   "intended_use": "office calls and dictation",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 169,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "reseller-listed MSRP (SHI, VoIP Supply), mono UC kit",
+    "note": "street price about USD 100-120"
+   },
+   "speech_dbfs": -18.4,
+   "snr_db": 23.6,
+   "bandwidth_hz": 2999,
+   "room_floor_dbfs": -42.0,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.0,
+     "ci95": [
+      0.0,
+      2.2
+     ],
+     "deviation": 0.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 9.7,
+     "ci95": [
+      3.7,
+      16.5
+     ],
+     "deviation": 9.2
+    }
+   }
+  },
+  "yealink-bh71-bt": {
+   "mic_model": "Yealink BH71 Pro",
+   "category": "headset (Bluetooth)",
+   "connection": "Bluetooth direct to laptop (HFP)",
+   "intended_use": "office calls and dictation",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 189,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)"
+   },
+   "speech_dbfs": -20.6,
+   "snr_db": 58.0,
+   "bandwidth_hz": 3820,
+   "room_floor_dbfs": -78.5,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.0,
+     "ci95": [
+      0.0,
+      2.0
+     ],
+     "deviation": 0.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 7.4,
+     "ci95": [
+      2.0,
+      13.2
+     ],
+     "deviation": 6.8
+    }
+   }
+  },
+  "yealink-bh71-dongle": {
+   "mic_model": "Yealink BH71 Pro",
+   "category": "headset (Bluetooth)",
+   "connection": "Bluetooth via USB dongle (BT51A)",
+   "intended_use": "office calls and dictation",
+   "in_benchmark": true,
+   "rrp": {
+    "amount": 189,
+    "currency": "USD",
+    "confidence": "medium",
+    "source": "Hebrish microphone database (Hebrish/Microphones)"
+   },
+   "speech_dbfs": -17.6,
+   "snr_db": 63.2,
+   "bandwidth_hz": 3486,
+   "room_floor_dbfs": -80.8,
+   "native_rate": 48000,
+   "wer": {
+    "Hebrish/Sabich-Rolling": {
+     "n": 24,
+     "wer": 1.0,
+     "ci95": [
+      0.0,
+      2.6
+     ],
+     "deviation": 0.7
+    },
+    "nvidia/parakeet-tdt-0.6b-v2": {
+     "n": 24,
+     "wer": 8.7,
+     "ci95": [
+      2.7,
+      15.7
+     ],
+     "deviation": 8.1
+    }
+   }
+  }
+ },
+ "by_kind": {
+  "Hebrish/Sabich-Rolling": {
+   "codeswitching": 3.4,
+   "developer": 0.8,
+   "everyday": 0.2,
+   "numbers": 4.4,
+   "stress": 4.5
+  },
+  "nvidia/parakeet-tdt-0.6b-v2": {
+   "codeswitching": 27.5,
+   "developer": 3.2,
+   "everyday": 1.2,
+   "numbers": 21.4,
+   "stress": 5.3
+  }
+ }
+}
