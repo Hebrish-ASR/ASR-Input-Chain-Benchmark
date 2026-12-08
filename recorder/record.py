@@ -8,7 +8,7 @@ takes, so any of them can be tested later without recording again.
 
     asr-bench-recorder                       # the window; pick the mic in its list
     asr-bench-recorder --list                # show inputs and exit
-    asr-bench-recorder --subset all          # all 50 sentences instead of core15
+    asr-bench-recorder --subset all          # all 50 sentences instead of core24
 
 Keys: Space start/stop a take · R redo · D delete this take · ← → move · Esc discard the take.
 
@@ -39,7 +39,7 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QApplication, QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-VERSION = "1.0"
+VERSION = "1.1"
 APP = "asr-bench-recorder"
 ROOT = Path(__file__).resolve().parent.parent
 # From a source checkout: the repo's sentences/ and recordings/. Installed (.deb): sentences in
@@ -481,8 +481,8 @@ def main():
     ap.add_argument("--sentences", default=str(SENTENCES))
     ap.add_argument("--out", default=str(RECORDINGS), help=f"folder for sessions (default {RECORDINGS})")
     ap.add_argument("--version", action="version", version=f"{APP} {VERSION}")
-    ap.add_argument("--subset", default="core15",
-                    help="named subset in the sentences file (default core15, read on every mic); 'all' for every sentence")
+    ap.add_argument("--subset", default="core24",
+                    help="named subset in the sentences file (default core24, read on every mic); 'all' for every sentence")
     ap.add_argument("--session", default=datetime.now().strftime("%Y-%m-%d"),
                     help="folder under recordings/ (default: today); an existing one resumes")
     ap.add_argument("--no-room-tone", action="store_true", help="skip the 5 s room-tone take at the start")

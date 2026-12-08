@@ -273,7 +273,36 @@
         "s45",
         "s48"
       ],
-      "note": "Default per-mic set (2026-12-08): 4 everyday, 3 developer, 2 numbers, 3 code-switching, 3 stress. Every mic reads these; the full 50 is optional."
+      "note": "Default per-mic set (2026-12-08): 4 everyday, 3 developer, 2 numbers, 3 code-switching, 3 stress. Every mic reads these; the full 50 is optional. Superseded the same day by core24."
+    },
+    "core24": {
+      "ids": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s17",
+        "s19",
+        "s23",
+        "s28",
+        "s31",
+        "s33",
+        "s34",
+        "s39",
+        "s45",
+        "s48"
+      ],
+      "note": "Default per-mic set from 2026-12-08: core15 without s41 (tongue-twister, unpleasant to read) plus 10 more everyday sentences. 14 everyday, 3 developer, 2 numbers, 3 code-switching, 2 short/soft-ending."
     }
   }
 }
