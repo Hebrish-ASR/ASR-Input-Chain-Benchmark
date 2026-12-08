@@ -1,0 +1,327 @@
+#!/usr/bin/python3
+"""Dual-microphone sentence recorder for the ASR input-chain benchmark.
+
+Records every sentence from two (or more) microphones at the same time, raw (no
+effects, the mic's native channels at 48 kHz), so each processing chain can later be
+rendered offline over identical takes and scored by word error rate.
+
+    /usr/bin/python3 recorder/record.py                       # every hardware mic
+    /usr/bin/python3 recorder/record.py --mic headset=ATH --mic internal=pci
+    /usr/bin/python3 recorder/record.py --list                # show inputs and exit
+
+Keys: Space start/stop a take · R redo this sentence · ← → move · Esc discard the take.
+
+Needs PipeWire (`pw-record`, `pactl`) and PyQt6 (Ubuntu: python3-pyqt6). Standard
+library otherwise. Each mic is its own capture stream, so the files are not
+sample-locked to each other (separate clocks); that is fine here, because every file
+is scored against the sentence on its own. Docs: docs/recording.md.
+"""
+
+import argparse
+import json
+import math
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+import wave
+from array import array
+from datetime import datetime
+from pathlib import Path
+
+from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtGui import QFont
+from PyQt6.QtWidgets import QApplication, QLabel, QVBoxLayout, QWidget
+
+ROOT = Path(__file__).resolve().parent.parent
+RATE = 48000
+TAIL_S = 0.4                 # keep recording this long after Space, so the last word is whole
+ROOM_S = 5.0                 # length of the room-tone take
+CLIP_DBFS = -0.5             # a peak at or above this counts as clipped
+QUIET_DBFS = -45.0           # speech RMS under this is too quiet to be a fair test
+TUNER_SETTINGS = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "asr-mic-tuner/settings.json"
+ROOM = {"id": "room", "kind": "room", "text": "Room tone: stay quiet for 5 seconds."}
+
+
+# ---------------------------------------------------------------- devices
+
+def sources():
+    out = subprocess.run(["pactl", "-f", "json", "list", "sources"], capture_output=True, text=True).stdout
+    found = []
+    for s in json.loads(out or "[]"):
+        if s["name"].endswith(".monitor") or not s["name"].startswith(("alsa_input.", "bluez_input.")):
+            continue
+        spec = s.get("sample_specification", "")
+        ch = re.search(r"(\d+)ch", spec)
+        found.append({"node": s["name"], "description": s.get("description", s["name"]),
+                      "channels": int(ch.group(1)) if ch else 1, "spec": spec,
+                      "port": s.get("active_port")})
+    return found
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "mic"
+
+
+def pick(mics_arg):
+    have = sources()
+    if not mics_arg:
+        return [dict(m, label=slug(m["description"])) for m in have]
+    chosen = []
+    for spec in mics_arg:
+        label, _, needle = spec.partition("=") if "=" in spec else (None, "", spec)
+        hits = [m for m in have if needle.lower() in (m["node"] + " " + m["description"]).lower()]
+        if len(hits) != 1:
+            sys.exit(f"--mic {spec!r} matches {len(hits)} inputs; use --list and a more specific name")
+        chosen.append(dict(hits[0], label=label or slug(hits[0]["description"])))
+    return chosen
+
+
+def gains():
+    """Analog gain per node from ASR Mic Tuner, if installed ({node: {...}}); else {}."""
+    try:
+        out = subprocess.run(["asr-mic-tuner", "--list", "--json"], capture_output=True, text=True, timeout=20).stdout
+        return {d["name"]: dict(d.get("gain") or {}, mic_key=d.get("mic_key"),
+                                pipewire_volume_percent=d.get("pipewire_volume_percent"))
+                for d in json.loads(out) if d.get("hardware")}
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {}
+
+
+def autogain_on():
+    try:
+        return bool(json.loads(TUNER_SETTINGS.read_text()).get("asr_autogain"))
+    except (OSError, ValueError):
+        return False
+
+
+# ---------------------------------------------------------------- audio checks
+
+def levels(path):
+    """Peak and RMS in dBFS of the loudest channel, plus duration."""
+    with wave.open(str(path)) as w:
+        ch, width, n = w.getnchannels(), w.getsampwidth(), w.getnframes()
+        raw = w.readframes(n)
+    if width != 4 or n == 0:
+        return {"seconds": n / RATE, "peak_dbfs": None, "rms_dbfs": None}
+    a = array("i"); a.frombytes(raw)
+    full = 2 ** 31
+    best = None
+    for c in range(ch):
+        x = a[c::ch]
+        peak = max(abs(min(x)), abs(max(x))) / full
+        # RMS of the loudest 30% of 20 ms frames: the speech part, not the pauses.
+        f = int(RATE * 0.02)
+        frames = sorted((sum(v * v for v in x[i:i + f]) / f) ** 0.5 / full for i in range(0, len(x) - f, f))
+        top = frames[int(len(frames) * 0.7):] or [0.0]
+        rms = (sum(v * v for v in top) / len(top)) ** 0.5
+        db = lambda v: round(20 * math.log10(v), 1) if v > 0 else -120.0
+        cand = {"peak_dbfs": db(peak), "rms_dbfs": db(rms)}
+        if best is None or cand["peak_dbfs"] > best["peak_dbfs"]:
+            best = cand
+    return dict(best, seconds=round(n / RATE, 2))
+
+
+# ---------------------------------------------------------------- the window
+
+class Recorder(QWidget):
+    def __init__(self, mics, items, out, allow_autogain):
+        super().__init__()
+        self.mics, self.items, self.out, self.allow_autogain = mics, items, out, allow_autogain
+        self.manifest_path = out / "manifest.json"
+        self.manifest = json.loads(self.manifest_path.read_text()) if self.manifest_path.exists() else {
+            "created": datetime.now().astimezone().isoformat(timespec="seconds"), "takes": {}}
+        self.manifest["mics"] = {m["label"]: {k: m[k] for k in ("node", "description", "channels", "spec", "port")}
+                                 for m in mics}
+        self.start_gains = gains()
+        self.manifest.setdefault("gains_at_start", {}).update(
+            {m["label"]: self.start_gains.get(m["node"]) for m in mics})
+        self._save()
+        self.procs, self.started = [], None
+        self.i = next((k for k, it in enumerate(items) if it["id"] not in self.manifest["takes"]), len(items) - 1)
+
+        self.setWindowTitle("ASR input-chain benchmark recorder")
+        self.resize(1100, 520)
+        lay = QVBoxLayout(self)
+        self.count = QLabel(); self.count.setFont(QFont("Sans", 13))
+        self.text = QLabel(); self.text.setWordWrap(True); self.text.setFont(QFont("Sans", 30))
+        self.text.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.state = QLabel(); self.state.setFont(QFont("Sans", 16)); self.state.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.result = QLabel(); self.result.setFont(QFont("Monospace", 12)); self.result.setWordWrap(True)
+        self.help = QLabel("Space: start / stop   ·   R: redo   ·   ← →: move   ·   Esc: discard take")
+        self.help.setStyleSheet("color: #888")
+        for w in (self.count, self.text, self.state, self.result, self.help):
+            lay.addWidget(w)
+        lay.setStretch(1, 1)
+        self.timer = QTimer(self); self.timer.timeout.connect(self._tick)
+        self._show()
+
+    # -- helpers
+    def _save(self):
+        tmp = self.manifest_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(self.manifest, indent=2, ensure_ascii=False) + "\n")
+        tmp.replace(self.manifest_path)
+
+    def _show(self, note=""):
+        it = self.items[self.i]
+        done = sum(1 for x in self.items if x["id"] in self.manifest["takes"])
+        self.count.setText(f"{self.i + 1} / {len(self.items)}   ·   {it['id']} ({it['kind']})   ·   "
+                           f"{done} recorded   ·   mics: {', '.join(m['label'] for m in self.mics)}")
+        self.text.setText(it["text"])
+        taken = it["id"] in self.manifest["takes"]
+        self.text.setStyleSheet("color: #2ea44f" if taken else "")
+        if self.procs:
+            self.state.setText("● Recording: read the sentence, then press Space")
+            self.state.setStyleSheet("color: #d43333")
+        else:
+            self.state.setText(note or ("Recorded. Space or → for the next, R to redo." if taken
+                                        else "Press Space, then read the sentence."))
+            self.state.setStyleSheet("")
+        if not self.procs:
+            take = self.manifest["takes"].get(it["id"])
+            self.result.setText(self._describe(take) if take else "")
+
+    def _describe(self, take):
+        lines = []
+        for label, r in take["mics"].items():
+            flag = []
+            if r.get("clipped"): flag.append("CLIPPED")
+            if r.get("too_quiet"): flag.append("too quiet")
+            if r.get("gain_changed"): flag.append("gain changed since start")
+            lines.append(f"{label:>14}: peak {r.get('peak_dbfs')} dBFS, speech {r.get('rms_dbfs')} dBFS, "
+                         f"{r.get('seconds')} s  {'  ⚠ ' + ', '.join(flag) if flag else ''}")
+        return "\n".join(lines)
+
+    # -- recording
+    def _start(self):
+        if autogain_on() and not self.allow_autogain:
+            self._show("ASR auto gain is on in ASR Mic Tuner: it moves the gain while you speak. "
+                       "Turn it off in the Tuner's tray menu (ASR auto gain), then press Space.")
+            return
+        it = self.items[self.i]
+        self.pending = {}
+        for m in self.mics:
+            d = self.out / m["label"]; d.mkdir(parents=True, exist_ok=True)
+            path = d / f"{it['id']}.wav.part"
+            self.pending[m["label"]] = path
+            self.procs.append(subprocess.Popen(
+                ["pw-record", "--target", m["node"], "--rate", str(RATE), "--channels", str(m["channels"]),
+                 "--format", "s32", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        self.started = time.monotonic()
+        if it["id"] == "room":
+            QTimer.singleShot(int(ROOM_S * 1000), self._stop)
+        self.timer.start(100)
+        self._show()
+
+    def _tick(self):
+        if self.procs:
+            self.state.setText(f"● Recording {time.monotonic() - self.started:4.1f} s: "
+                               + ("stay quiet" if self.items[self.i]["id"] == "room" else "press Space when done"))
+
+    def _halt(self):
+        procs, self.procs = self.procs, []
+        for p in procs:
+            p.send_signal(signal.SIGINT)
+        for p in procs:
+            try:
+                p.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                p.kill()
+        self.timer.stop()
+
+    def _stop(self):
+        if not self.procs:
+            return
+        QApplication.processEvents()
+        time.sleep(TAIL_S)
+        self._halt()
+        it = self.items[self.i]
+        now = gains()
+        take = {"text": it["text"], "kind": it["kind"],
+                "recorded": datetime.now().astimezone().isoformat(timespec="seconds"), "mics": {}}
+        for m in self.mics:
+            part = self.pending[m["label"]]
+            final = part.with_suffix("")          # drop .part
+            part.replace(final)
+            r = levels(final)
+            g0, g1 = self.start_gains.get(m["node"]) or {}, now.get(m["node"]) or {}
+            r.update(file=str(final.relative_to(self.out)), gain=g1.get("index"), gain_db=g1.get("db"),
+                     clipped=(r["peak_dbfs"] or -120) >= CLIP_DBFS,
+                     too_quiet=it["id"] != "room" and (r["rms_dbfs"] or -120) < QUIET_DBFS,
+                     gain_changed=bool(g0) and (g0.get("index"), g0.get("pipewire_volume_percent"))
+                     != (g1.get("index"), g1.get("pipewire_volume_percent")))
+            take["mics"][m["label"]] = r
+        self.manifest["takes"][it["id"]] = take
+        self._save()
+        bad = any(r["clipped"] or r["too_quiet"] or r["gain_changed"] for r in take["mics"].values())
+        if not bad and self.i < len(self.items) - 1:
+            self.i += 1
+            self._show("Saved. Next one:")
+            self.result.setText(f"previous ({it['id']}):\n" + self._describe(take))
+        else:
+            self._show("Check the warning below; R to redo, → to keep it and go on." if bad else
+                       "All done. Close the window.")
+
+    def _discard(self):
+        if self.procs:
+            self._halt()
+            for path in self.pending.values():
+                path.unlink(missing_ok=True)
+            self._show("Discarded. Space to record it again.")
+
+    def keyPressEvent(self, e):
+        k = e.key()
+        if k == Qt.Key.Key_Space:
+            self._stop() if self.procs else self._start()
+        elif self.procs:
+            if k == Qt.Key.Key_Escape:
+                self._discard()
+        elif k == Qt.Key.Key_R:
+            self._start()
+        elif k == Qt.Key.Key_Right and self.i < len(self.items) - 1:
+            self.i += 1; self._show()
+        elif k == Qt.Key.Key_Left and self.i > 0:
+            self.i -= 1; self._show()
+
+    def closeEvent(self, e):
+        self._discard()
+        super().closeEvent(e)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--mic", action="append", metavar="[LABEL=]NAME",
+                    help="an input to record, by part of its node name or description; repeat for each mic. "
+                         "Default: every hardware input")
+    ap.add_argument("--sentences", default=str(ROOT / "sentences/v1.json"))
+    ap.add_argument("--session", default=datetime.now().strftime("%Y-%m-%d"),
+                    help="folder under recordings/ (default: today); an existing one resumes")
+    ap.add_argument("--no-room-tone", action="store_true", help="skip the 5 s room-tone take at the start")
+    ap.add_argument("--allow-autogain", action="store_true",
+                    help="record even if ASR Mic Tuner's ASR auto gain is on (gain may move between takes)")
+    ap.add_argument("--list", action="store_true", help="list inputs and exit")
+    a = ap.parse_args()
+    if a.list:
+        for m in sources():
+            print(f"{m['node']}\n    {m['description']} · {m['spec']} · port {m['port']}")
+        return 0
+    mics = pick(a.mic)
+    if not mics:
+        sys.exit("no hardware inputs found")
+    if len({m["label"] for m in mics}) != len(mics):
+        sys.exit("two mics have the same label; name them with --mic LABEL=NAME")
+    items = json.loads(Path(a.sentences).read_text())["sentences"]
+    if not a.no_room_tone:
+        items = [ROOM] + items
+    out = ROOT / "recordings" / a.session
+    out.mkdir(parents=True, exist_ok=True)
+    app = QApplication(sys.argv)
+    w = Recorder(mics, items, out, a.allow_autogain)
+    w.show()
+    return app.exec()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

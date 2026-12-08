@@ -1,0 +1,4 @@
+recordings/
+renders/
+__pycache__/
+*.part
