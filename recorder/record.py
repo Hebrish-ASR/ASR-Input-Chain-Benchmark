@@ -42,7 +42,7 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QApplication, QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-VERSION = "1.3"
+VERSION = "1.4"
 APP = "mic-profiler"
 ROOT = Path(__file__).resolve().parent.parent
 # From a source checkout: the repo's sentences/ and recordings/. Installed (.deb): sentences in
@@ -92,6 +92,8 @@ def sources():
 # (2026-12-08: an AT2020 on an Alctron XU-2MK3). Another mic on the same interface: --label.
 LABELS = [(("pci", "internal"), "internal"), (("q2u",), "q2u"), (("ath-m",), "headset"),
           (("jabra",), "jabra"), (("boya", "by-cm"), "boya"), (("alctron", "xu-2mk3"), "at2020")]
+# label -> (microphone, audio interface): written into the manifest's mic entry as parametric data
+INTERFACE_MICS = {"at2020": ("Audio-Technica AT2020", "Alctron XU-2MK3")}
 
 
 def label_for(m):
@@ -290,6 +292,8 @@ class Recorder(QWidget):
         """Make `mic` the one this pass records; record its details and gain in the manifest."""
         self.mics = [mic]
         self.manifest["mics"][mic["label"]] = {k: mic[k] for k in ("node", "description", "channels", "spec", "port")}
+        if mic["label"] in INTERFACE_MICS:
+            self.manifest["mics"][mic["label"]].update(zip(("mic", "interface"), INTERFACE_MICS[mic["label"]]))
         self.start_gains = gains()
         self.manifest["gains_at_start"].setdefault(mic["label"], self.start_gains.get(mic["node"]))
         self._save()
@@ -410,8 +414,8 @@ class Recorder(QWidget):
             r = levels(final)
             g0, g1 = self.start_gains.get(m["node"]) or {}, now.get(m["node"]) or {}
             r.update(file=str(final.relative_to(self.out)), gain=g1.get("index"), gain_db=g1.get("db"),
-                     clipped=(r["peak_dbfs"] or -120) >= CLIP_DBFS,
-                     too_quiet=it["id"] != "room" and (r["rms_dbfs"] or -120) < QUIET_DBFS,
+                     clipped=r["peak_dbfs"] is not None and r["peak_dbfs"] >= CLIP_DBFS,  # not `or`: 0.0 dBFS is falsy (missed every clip until v1.4)
+                     too_quiet=it["id"] != "room" and (-120 if r["rms_dbfs"] is None else r["rms_dbfs"]) < QUIET_DBFS,
                      gain_changed=bool(g0) and (g0.get("index"), g0.get("pipewire_volume_percent"))
                      != (g1.get("index"), g1.get("pipewire_volume_percent")))
             r["recorded"] = take["recorded"]
