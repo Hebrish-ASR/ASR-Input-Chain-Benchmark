@@ -42,7 +42,7 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QApplication, QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-VERSION = "1.5"
+VERSION = "1.7"
 APP = "mic-profiler"
 ROOT = Path(__file__).resolve().parent.parent
 # From a source checkout: the repo's sentences/ and recordings/. Installed (.deb): sentences in

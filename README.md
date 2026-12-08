@@ -51,3 +51,26 @@ Dataset: [`danielrosehill/ASR-Input-Chain-Benchmark`](https://huggingface.co/dat
 `desktop/<session>/` raw WAV takes per mic plus a public manifest (device identifiers removed), published by
 `with-secrets uv run scripts/sync_hf.py --session <session>` (rerun after each mic); phone takes as `data/validation-*.parquet`
 from the Hebrish capture app's Chain benchmark module.
+
+## Results: microphone profile, 2026-12-08
+
+22 microphones and a phone, the same 24 sentences, raw (`results/2026-12-08/scores.md`; explore in the Space
+[danielrosehill/Microphone-Profiler-Explorer](https://huggingface.co/spaces/danielrosehill/Microphone-Profiler-Explorer);
+takes, metrics and EQ curves in [danielrosehill/Microphone-Profiler-Takes](https://huggingface.co/datasets/danielrosehill/Microphone-Profiler-Takes)).
+Same room, same day, one mic at a time: every mic has its own take, intonation kept as consistent as possible.
+
+- **Sabich-Rolling (the speaker's fine-tune) barely cares about the mic**: 17 of 22 mics score 0.7-1.0% WER, inside each other's
+  95% intervals. The outliers are single-sentence failures on the short soft-ending sentence (s48): the laptop's built-in mic
+  (4.7%, decoded as "Mm.") and the Jabra Evolve 30 II (4.0%, the known "My mother's mother" hallucination); then the Yealink BH70
+  over the laptop's own Bluetooth (3.0%), the ATH-M20x StreamSet (2.0%) and the Saramonic BTW (1.7%).
+- **Base Parakeet v2 spreads the mics far more** (4.0-10.7%): Bluetooth headsets and the Bluetooth lav are worst (BH70 dongle 9.7%,
+  BTW 10.7%), wideband desk and studio mics best. Fine-tuning on the speaker's voice flattened the mic effect.
+- **Bluetooth link**: BH70 direct to the laptop 3.0% vs via its dongle 1.0% (Sabich); BH71 1.0% either way.
+- **Clipping did not hurt**: the two AT2020 passes with 5-8% of samples clipped scored 0.5% and 1.3%.
+- Errors every mic shares are the model's, not the mic's: "shekels" written "NIS", "savta" as "Safta", "zehut" as "zehud".
+
+Run: `MODAL_PROFILE=danielrosehill with-secrets modal run scripts/modal_profile.py` (CPU stage: listening copies, metrics, EQ,
+dataset push; L40S stage: both models), then `uv run scripts/score_profile.py`. Cost about US$0.25 including one failed run.
+Chains (high-pass, limiter, gain, denoisers, WPE) are the next step, rendered over these same takes.
+
+Tag `v1.6` was pushed before its version bump and has no release; v1.7 carries those changes.
