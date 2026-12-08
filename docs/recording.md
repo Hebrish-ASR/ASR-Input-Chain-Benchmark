@@ -17,6 +17,9 @@
   48 kHz, the mic's native channel count (a laptop array mic is often 2 channels; both are kept),
   32-bit PCM WAV. The streams are not sample-locked (separate device clocks); each file is
   scored against the sentence on its own, so they need not be.
+- **Phone (added 2026-12-08):** the capture app's Module menu (General) → **Chain benchmark** serves the same `core15`
+  sentences, verbatim (set `cb1.0`), one take each; the phone's input is recorded as `microphone` with every take, and
+  takes publish to the public dataset [`danielrosehill/ASR-Input-Chain-Benchmark`](https://huggingface.co/datasets/danielrosehill/ASR-Input-Chain-Benchmark).
 - **Takes:** `recordings/<session>/<mic label>/<sentence id>.wav`; `manifest.json` holds per take
   and mic: text, kind, duration, peak and speech level (dBFS, loudest channel; speech = RMS of the
   loudest 30% of 20 ms frames), analog gain index and dB, and flags. A session folder resumes at
