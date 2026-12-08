@@ -42,7 +42,7 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QApplication, QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-VERSION = "1.4"
+VERSION = "1.5"
 APP = "mic-profiler"
 ROOT = Path(__file__).resolve().parent.parent
 # From a source checkout: the repo's sentences/ and recordings/. Installed (.deb): sentences in
@@ -91,7 +91,7 @@ def sources():
 # XLR mics come through an audio interface, which names the device; the mic is mapped here
 # (2026-12-08: an AT2020 on an Alctron XU-2MK3). Another mic on the same interface: --label.
 LABELS = [(("pci", "internal"), "internal"), (("q2u",), "q2u"), (("ath-m",), "headset"),
-          (("jabra",), "jabra"), (("boya", "by-cm"), "boya"), (("alctron", "xu-2mk3"), "at2020")]
+          (("boya", "by-cm"), "boya"), (("alctron", "xu-2mk3"), "at2020")]
 # label -> (microphone, audio interface): written into the manifest's mic entry as parametric data
 INTERFACE_MICS = {"at2020": ("Audio-Technica AT2020", "Alctron XU-2MK3")}
 
@@ -290,6 +290,11 @@ class Recorder(QWidget):
 
     def _use(self, mic):
         """Make `mic` the one this pass records; record its details and gain in the manifest."""
+        # A label already used in this session by a different device gets a suffix, so plugging in
+        # another mic of the same brand never takes over an earlier pass (Jabra Evolve2 / Speak 510, 2026-12-08).
+        base, k = mic["label"], 2
+        while (self.manifest["mics"].get(mic["label"], {}).get("node") not in (None, mic["node"])):
+            mic = dict(mic, label=f"{base}-{k}"); k += 1
         self.mics = [mic]
         self.manifest["mics"][mic["label"]] = {k: mic[k] for k in ("node", "description", "channels", "spec", "port")}
         if mic["label"] in INTERFACE_MICS:
