@@ -1,0 +1,834 @@
+{
+ "session": "2026-12-08",
+ "chains": {
+  "c00-raw": "raw (mono fold only)",
+  "c01-hp": "high-pass 80 Hz, 24 dB/oct",
+  "c02-hp-lim": "high-pass + limiter -3 dB",
+  "c03-hp-agc-lim": "high-pass + auto gain -20 LUFS + limiter (ASR Mic 'Dictation clean')",
+  "c04-hp-agc-comp-lim": "c03 + compressor 3:1 before the limiter",
+  "c05-hp-shelf-lim": "high-pass + low-shelf -4 dB at 200 Hz (proximity) + limiter",
+  "c06-hp-presence-lim": "high-pass + presence +3 dB at 3 kHz + limiter",
+  "c07-wpe-hp-lim": "WPE dereverberation + high-pass + limiter",
+  "c08-hp-rnnoise-lim": "high-pass + RNNoise + limiter",
+  "c09-hp-dfn-lim": "high-pass + DeepFilterNet (30 dB cap) + limiter",
+  "c10-narrowband-8k": "raw through 8 kHz (telephone band) and back"
+ },
+ "models": [
+  "Hebrish/Sabich-Rolling",
+  "nvidia/parakeet-tdt-0.6b-v2"
+ ],
+ "by_chain": {
+  "Hebrish/Sabich-Rolling": {
+   "c00-raw": {
+    "wer": 1.35,
+    "delta_vs_raw": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "mics_helped": 0,
+    "mics_hurt": 0,
+    "empty": 0,
+    "n": 528
+   },
+   "c01-hp": {
+    "wer": 1.35,
+    "delta_vs_raw": 0.0,
+    "ci95": [
+     -0.09,
+     0.09
+    ],
+    "mics_helped": 1,
+    "mics_hurt": 1,
+    "empty": 0,
+    "n": 528
+   },
+   "c02-hp-lim": {
+    "wer": 1.37,
+    "delta_vs_raw": 0.02,
+    "ci95": [
+     -0.08,
+     0.11
+    ],
+    "mics_helped": 1,
+    "mics_hurt": 1,
+    "empty": 0,
+    "n": 528
+   },
+   "c03-hp-agc-lim": {
+    "wer": 1.35,
+    "delta_vs_raw": 0.0,
+    "ci95": [
+     -0.11,
+     0.11
+    ],
+    "mics_helped": 1,
+    "mics_hurt": 1,
+    "empty": 0,
+    "n": 528
+   },
+   "c04-hp-agc-comp-lim": {
+    "wer": 1.38,
+    "delta_vs_raw": 0.03,
+    "ci95": [
+     -0.09,
+     0.17
+    ],
+    "mics_helped": 0,
+    "mics_hurt": 1,
+    "empty": 0,
+    "n": 528
+   },
+   "c05-hp-shelf-lim": {
+    "wer": 1.37,
+    "delta_vs_raw": 0.02,
+    "ci95": [
+     -0.08,
+     0.11
+    ],
+    "mics_helped": 1,
+    "mics_hurt": 1,
+    "empty": 0,
+    "n": 528
+   },
+   "c06-hp-presence-lim": {
+    "wer": 1.37,
+    "delta_vs_raw": 0.02,
+    "ci95": [
+     -0.08,
+     0.09
+    ],
+    "mics_helped": 1,
+    "mics_hurt": 1,
+    "empty": 0,
+    "n": 528
+   },
+   "c07-wpe-hp-lim": {
+    "wer": 1.38,
+    "delta_vs_raw": 0.03,
+    "ci95": [
+     -0.06,
+     0.12
+    ],
+    "mics_helped": 0,
+    "mics_hurt": 0,
+    "empty": 0,
+    "n": 528
+   },
+   "c08-hp-rnnoise-lim": {
+    "wer": 2.3,
+    "delta_vs_raw": 0.94,
+    "ci95": [
+     0.56,
+     1.4
+    ],
+    "mics_helped": 1,
+    "mics_hurt": 5,
+    "empty": 0,
+    "n": 528
+   },
+   "c09-hp-dfn-lim": {
+    "wer": 1.35,
+    "delta_vs_raw": 0.0,
+    "ci95": [
+     -0.09,
+     0.09
+    ],
+    "mics_helped": 1,
+    "mics_hurt": 1,
+    "empty": 0,
+    "n": 528
+   },
+   "c10-narrowband-8k": {
+    "wer": 1.54,
+    "delta_vs_raw": 0.18,
+    "ci95": [
+     0.0,
+     0.36
+    ],
+    "mics_helped": 1,
+    "mics_hurt": 2,
+    "empty": 0,
+    "n": 528
+   }
+  },
+  "nvidia/parakeet-tdt-0.6b-v2": {
+   "c00-raw": {
+    "wer": 6.73,
+    "delta_vs_raw": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "mics_helped": 0,
+    "mics_hurt": 0,
+    "empty": 2,
+    "n": 528
+   },
+   "c01-hp": {
+    "wer": 6.72,
+    "delta_vs_raw": -0.02,
+    "ci95": [
+     -0.26,
+     0.24
+    ],
+    "mics_helped": 3,
+    "mics_hurt": 3,
+    "empty": 2,
+    "n": 528
+   },
+   "c02-hp-lim": {
+    "wer": 6.73,
+    "delta_vs_raw": 0.0,
+    "ci95": [
+     -0.27,
+     0.23
+    ],
+    "mics_helped": 2,
+    "mics_hurt": 3,
+    "empty": 2,
+    "n": 528
+   },
+   "c03-hp-agc-lim": {
+    "wer": 6.9,
+    "delta_vs_raw": 0.17,
+    "ci95": [
+     -0.05,
+     0.37
+    ],
+    "mics_helped": 0,
+    "mics_hurt": 3,
+    "empty": 2,
+    "n": 528
+   },
+   "c04-hp-agc-comp-lim": {
+    "wer": 6.84,
+    "delta_vs_raw": 0.11,
+    "ci95": [
+     -0.2,
+     0.38
+    ],
+    "mics_helped": 3,
+    "mics_hurt": 7,
+    "empty": 2,
+    "n": 528
+   },
+   "c05-hp-shelf-lim": {
+    "wer": 6.78,
+    "delta_vs_raw": 0.05,
+    "ci95": [
+     -0.15,
+     0.24
+    ],
+    "mics_helped": 3,
+    "mics_hurt": 3,
+    "empty": 2,
+    "n": 528
+   },
+   "c06-hp-presence-lim": {
+    "wer": 6.69,
+    "delta_vs_raw": -0.05,
+    "ci95": [
+     -0.3,
+     0.21
+    ],
+    "mics_helped": 3,
+    "mics_hurt": 2,
+    "empty": 2,
+    "n": 528
+   },
+   "c07-wpe-hp-lim": {
+    "wer": 6.67,
+    "delta_vs_raw": -0.06,
+    "ci95": [
+     -0.36,
+     0.2
+    ],
+    "mics_helped": 4,
+    "mics_hurt": 3,
+    "empty": 2,
+    "n": 528
+   },
+   "c08-hp-rnnoise-lim": {
+    "wer": 8.76,
+    "delta_vs_raw": 2.02,
+    "ci95": [
+     1.34,
+     2.75
+    ],
+    "mics_helped": 2,
+    "mics_hurt": 15,
+    "empty": 1,
+    "n": 528
+   },
+   "c09-hp-dfn-lim": {
+    "wer": 7.11,
+    "delta_vs_raw": 0.38,
+    "ci95": [
+     -0.02,
+     0.81
+    ],
+    "mics_helped": 0,
+    "mics_hurt": 7,
+    "empty": 2,
+    "n": 528
+   },
+   "c10-narrowband-8k": {
+    "wer": 6.63,
+    "delta_vs_raw": -0.11,
+    "ci95": [
+     -0.77,
+     0.62
+    ],
+    "mics_helped": 9,
+    "mics_hurt": 8,
+    "empty": 2,
+    "n": 528
+   }
+  }
+ },
+ "by_category": {
+  "Hebrish/Sabich-Rolling": {
+   "boundary": {
+    "c00-raw": 1.0,
+    "c01-hp": 1.0,
+    "c02-hp-lim": 1.0,
+    "c03-hp-agc-lim": 1.34,
+    "c04-hp-agc-comp-lim": 2.01,
+    "c05-hp-shelf-lim": 1.0,
+    "c06-hp-presence-lim": 1.0,
+    "c07-wpe-hp-lim": 1.34,
+    "c08-hp-rnnoise-lim": 1.0,
+    "c09-hp-dfn-lim": 0.67,
+    "c10-narrowband-8k": 1.34
+   },
+   "built-in (laptop)": {
+    "c00-raw": 4.68,
+    "c01-hp": 4.68,
+    "c02-hp-lim": 4.68,
+    "c03-hp-agc-lim": 4.35,
+    "c04-hp-agc-comp-lim": 4.35,
+    "c05-hp-shelf-lim": 4.68,
+    "c06-hp-presence-lim": 4.68,
+    "c07-wpe-hp-lim": 4.68,
+    "c08-hp-rnnoise-lim": 4.01,
+    "c09-hp-dfn-lim": 4.68,
+    "c10-narrowband-8k": 4.68
+   },
+   "built-in (phone)": {
+    "c00-raw": 0.67,
+    "c01-hp": 0.67,
+    "c02-hp-lim": 0.67,
+    "c03-hp-agc-lim": 0.67,
+    "c04-hp-agc-comp-lim": 0.67,
+    "c05-hp-shelf-lim": 0.67,
+    "c06-hp-presence-lim": 0.67,
+    "c07-wpe-hp-lim": 0.67,
+    "c08-hp-rnnoise-lim": 1.0,
+    "c09-hp-dfn-lim": 0.67,
+    "c10-narrowband-8k": 1.0
+   },
+   "conference puck": {
+    "c00-raw": 0.67,
+    "c01-hp": 0.67,
+    "c02-hp-lim": 0.67,
+    "c03-hp-agc-lim": 0.67,
+    "c04-hp-agc-comp-lim": 0.67,
+    "c05-hp-shelf-lim": 0.67,
+    "c06-hp-presence-lim": 0.67,
+    "c07-wpe-hp-lim": 0.67,
+    "c08-hp-rnnoise-lim": 1.67,
+    "c09-hp-dfn-lim": 0.67,
+    "c10-narrowband-8k": 0.67
+   },
+   "gooseneck": {
+    "c00-raw": 0.84,
+    "c01-hp": 0.5,
+    "c02-hp-lim": 0.5,
+    "c03-hp-agc-lim": 0.5,
+    "c04-hp-agc-comp-lim": 0.67,
+    "c05-hp-shelf-lim": 0.5,
+    "c06-hp-presence-lim": 0.5,
+    "c07-wpe-hp-lim": 0.5,
+    "c08-hp-rnnoise-lim": 0.84,
+    "c09-hp-dfn-lim": 0.67,
+    "c10-narrowband-8k": 0.67
+   },
+   "handheld dynamic": {
+    "c00-raw": 1.0,
+    "c01-hp": 1.34,
+    "c02-hp-lim": 1.34,
+    "c03-hp-agc-lim": 1.34,
+    "c04-hp-agc-comp-lim": 1.34,
+    "c05-hp-shelf-lim": 1.34,
+    "c06-hp-presence-lim": 1.34,
+    "c07-wpe-hp-lim": 1.34,
+    "c08-hp-rnnoise-lim": 1.0,
+    "c09-hp-dfn-lim": 1.34,
+    "c10-narrowband-8k": 1.67
+   },
+   "headset (Bluetooth)": {
+    "c00-raw": 1.51,
+    "c01-hp": 1.59,
+    "c02-hp-lim": 1.59,
+    "c03-hp-agc-lim": 1.59,
+    "c04-hp-agc-comp-lim": 1.59,
+    "c05-hp-shelf-lim": 1.59,
+    "c06-hp-presence-lim": 1.59,
+    "c07-wpe-hp-lim": 1.51,
+    "c08-hp-rnnoise-lim": 1.84,
+    "c09-hp-dfn-lim": 1.59,
+    "c10-narrowband-8k": 1.67
+   },
+   "headset (wired)": {
+    "c00-raw": 1.84,
+    "c01-hp": 1.92,
+    "c02-hp-lim": 1.92,
+    "c03-hp-agc-lim": 1.92,
+    "c04-hp-agc-comp-lim": 1.92,
+    "c05-hp-shelf-lim": 1.92,
+    "c06-hp-presence-lim": 1.92,
+    "c07-wpe-hp-lim": 1.92,
+    "c08-hp-rnnoise-lim": 2.01,
+    "c09-hp-dfn-lim": 1.84,
+    "c10-narrowband-8k": 1.84
+   },
+   "lavalier (wired)": {
+    "c00-raw": 1.0,
+    "c01-hp": 0.33,
+    "c02-hp-lim": 0.33,
+    "c03-hp-agc-lim": 0.33,
+    "c04-hp-agc-comp-lim": 0.67,
+    "c05-hp-shelf-lim": 0.33,
+    "c06-hp-presence-lim": 0.33,
+    "c07-wpe-hp-lim": 0.67,
+    "c08-hp-rnnoise-lim": 0.67,
+    "c09-hp-dfn-lim": 0.33,
+    "c10-narrowband-8k": 1.34
+   },
+   "lavalier (wireless)": {
+    "c00-raw": 1.34,
+    "c01-hp": 1.67,
+    "c02-hp-lim": 1.67,
+    "c03-hp-agc-lim": 1.67,
+    "c04-hp-agc-comp-lim": 1.34,
+    "c05-hp-shelf-lim": 1.67,
+    "c06-hp-presence-lim": 1.67,
+    "c07-wpe-hp-lim": 1.51,
+    "c08-hp-rnnoise-lim": 8.36,
+    "c09-hp-dfn-lim": 1.67,
+    "c10-narrowband-8k": 1.51
+   },
+   "speakerphone": {
+    "c00-raw": 0.78,
+    "c01-hp": 0.67,
+    "c02-hp-lim": 0.78,
+    "c03-hp-agc-lim": 0.67,
+    "c04-hp-agc-comp-lim": 0.67,
+    "c05-hp-shelf-lim": 0.78,
+    "c06-hp-presence-lim": 0.78,
+    "c07-wpe-hp-lim": 0.89,
+    "c08-hp-rnnoise-lim": 2.12,
+    "c09-hp-dfn-lim": 0.78,
+    "c10-narrowband-8k": 1.23
+   },
+   "studio condenser": {
+    "c00-raw": 0.67,
+    "c01-hp": 0.67,
+    "c02-hp-lim": 0.67,
+    "c03-hp-agc-lim": 0.67,
+    "c04-hp-agc-comp-lim": 0.67,
+    "c05-hp-shelf-lim": 0.67,
+    "c06-hp-presence-lim": 0.67,
+    "c07-wpe-hp-lim": 0.67,
+    "c08-hp-rnnoise-lim": 1.0,
+    "c09-hp-dfn-lim": 0.67,
+    "c10-narrowband-8k": 1.0
+   }
+  },
+  "nvidia/parakeet-tdt-0.6b-v2": {
+   "boundary": {
+    "c00-raw": 4.35,
+    "c01-hp": 4.35,
+    "c02-hp-lim": 4.35,
+    "c03-hp-agc-lim": 4.35,
+    "c04-hp-agc-comp-lim": 4.35,
+    "c05-hp-shelf-lim": 4.35,
+    "c06-hp-presence-lim": 4.35,
+    "c07-wpe-hp-lim": 4.35,
+    "c08-hp-rnnoise-lim": 5.69,
+    "c09-hp-dfn-lim": 4.01,
+    "c10-narrowband-8k": 7.69
+   },
+   "built-in (laptop)": {
+    "c00-raw": 8.36,
+    "c01-hp": 8.36,
+    "c02-hp-lim": 8.36,
+    "c03-hp-agc-lim": 8.36,
+    "c04-hp-agc-comp-lim": 8.36,
+    "c05-hp-shelf-lim": 7.69,
+    "c06-hp-presence-lim": 8.36,
+    "c07-wpe-hp-lim": 8.7,
+    "c08-hp-rnnoise-lim": 9.36,
+    "c09-hp-dfn-lim": 9.03,
+    "c10-narrowband-8k": 8.7
+   },
+   "built-in (phone)": {
+    "c00-raw": 5.02,
+    "c01-hp": 5.02,
+    "c02-hp-lim": 5.69,
+    "c03-hp-agc-lim": 6.02,
+    "c04-hp-agc-comp-lim": 5.69,
+    "c05-hp-shelf-lim": 5.02,
+    "c06-hp-presence-lim": 5.02,
+    "c07-wpe-hp-lim": 5.35,
+    "c08-hp-rnnoise-lim": 6.02,
+    "c09-hp-dfn-lim": 5.02,
+    "c10-narrowband-8k": 5.69
+   },
+   "conference puck": {
+    "c00-raw": 5.69,
+    "c01-hp": 5.69,
+    "c02-hp-lim": 5.69,
+    "c03-hp-agc-lim": 5.69,
+    "c04-hp-agc-comp-lim": 5.02,
+    "c05-hp-shelf-lim": 5.35,
+    "c06-hp-presence-lim": 5.69,
+    "c07-wpe-hp-lim": 4.35,
+    "c08-hp-rnnoise-lim": 6.69,
+    "c09-hp-dfn-lim": 5.35,
+    "c10-narrowband-8k": 7.02
+   },
+   "gooseneck": {
+    "c00-raw": 5.52,
+    "c01-hp": 5.69,
+    "c02-hp-lim": 5.69,
+    "c03-hp-agc-lim": 6.02,
+    "c04-hp-agc-comp-lim": 5.52,
+    "c05-hp-shelf-lim": 5.69,
+    "c06-hp-presence-lim": 5.69,
+    "c07-wpe-hp-lim": 5.35,
+    "c08-hp-rnnoise-lim": 6.02,
+    "c09-hp-dfn-lim": 6.19,
+    "c10-narrowband-8k": 5.69
+   },
+   "handheld dynamic": {
+    "c00-raw": 6.35,
+    "c01-hp": 6.02,
+    "c02-hp-lim": 6.02,
+    "c03-hp-agc-lim": 6.35,
+    "c04-hp-agc-comp-lim": 6.02,
+    "c05-hp-shelf-lim": 6.35,
+    "c06-hp-presence-lim": 6.35,
+    "c07-wpe-hp-lim": 6.02,
+    "c08-hp-rnnoise-lim": 5.69,
+    "c09-hp-dfn-lim": 7.02,
+    "c10-narrowband-8k": 5.69
+   },
+   "headset (Bluetooth)": {
+    "c00-raw": 8.61,
+    "c01-hp": 8.61,
+    "c02-hp-lim": 8.61,
+    "c03-hp-agc-lim": 8.44,
+    "c04-hp-agc-comp-lim": 8.61,
+    "c05-hp-shelf-lim": 8.7,
+    "c06-hp-presence-lim": 8.44,
+    "c07-wpe-hp-lim": 8.61,
+    "c08-hp-rnnoise-lim": 9.2,
+    "c09-hp-dfn-lim": 8.95,
+    "c10-narrowband-8k": 5.43
+   },
+   "headset (wired)": {
+    "c00-raw": 7.44,
+    "c01-hp": 7.36,
+    "c02-hp-lim": 7.36,
+    "c03-hp-agc-lim": 7.94,
+    "c04-hp-agc-comp-lim": 7.69,
+    "c05-hp-shelf-lim": 7.86,
+    "c06-hp-presence-lim": 7.44,
+    "c07-wpe-hp-lim": 7.44,
+    "c08-hp-rnnoise-lim": 7.53,
+    "c09-hp-dfn-lim": 7.53,
+    "c10-narrowband-8k": 7.02
+   },
+   "lavalier (wired)": {
+    "c00-raw": 4.68,
+    "c01-hp": 4.35,
+    "c02-hp-lim": 4.35,
+    "c03-hp-agc-lim": 5.02,
+    "c04-hp-agc-comp-lim": 5.69,
+    "c05-hp-shelf-lim": 4.68,
+    "c06-hp-presence-lim": 4.68,
+    "c07-wpe-hp-lim": 5.02,
+    "c08-hp-rnnoise-lim": 8.7,
+    "c09-hp-dfn-lim": 6.02,
+    "c10-narrowband-8k": 4.68
+   },
+   "lavalier (wireless)": {
+    "c00-raw": 8.03,
+    "c01-hp": 8.36,
+    "c02-hp-lim": 7.86,
+    "c03-hp-agc-lim": 8.03,
+    "c04-hp-agc-comp-lim": 8.36,
+    "c05-hp-shelf-lim": 7.69,
+    "c06-hp-presence-lim": 7.53,
+    "c07-wpe-hp-lim": 8.03,
+    "c08-hp-rnnoise-lim": 18.23,
+    "c09-hp-dfn-lim": 8.03,
+    "c10-narrowband-8k": 9.87
+   },
+   "speakerphone": {
+    "c00-raw": 5.24,
+    "c01-hp": 5.13,
+    "c02-hp-lim": 5.35,
+    "c03-hp-agc-lim": 5.24,
+    "c04-hp-agc-comp-lim": 5.24,
+    "c05-hp-shelf-lim": 5.35,
+    "c06-hp-presence-lim": 5.35,
+    "c07-wpe-hp-lim": 5.13,
+    "c08-hp-rnnoise-lim": 9.59,
+    "c09-hp-dfn-lim": 6.35,
+    "c10-narrowband-8k": 6.13
+   },
+   "studio condenser": {
+    "c00-raw": 6.69,
+    "c01-hp": 6.69,
+    "c02-hp-lim": 6.69,
+    "c03-hp-agc-lim": 6.69,
+    "c04-hp-agc-comp-lim": 6.69,
+    "c05-hp-shelf-lim": 6.69,
+    "c06-hp-presence-lim": 6.69,
+    "c07-wpe-hp-lim": 6.69,
+    "c08-hp-rnnoise-lim": 6.35,
+    "c09-hp-dfn-lim": 6.69,
+    "c10-narrowband-8k": 7.02
+   }
+  }
+ },
+ "best_chain_per_mic": {
+  "Hebrish/Sabich-Rolling": {
+   "acer-usbc-headset": {
+    "best": "c00-raw",
+    "wer": 0.67,
+    "raw": 0.67
+   },
+   "at2020": {
+    "best": "c00-raw",
+    "wer": 0.67,
+    "raw": 0.67
+   },
+   "ath-m20x-sts": {
+    "best": "c10-narrowband-8k",
+    "wer": 1.34,
+    "raw": 2.01
+   },
+   "atr4697-usb": {
+    "best": "c09-hp-dfn-lim",
+    "wer": 0.67,
+    "raw": 1.0
+   },
+   "atr4750-usb": {
+    "best": "c01-hp",
+    "wer": 0.33,
+    "raw": 0.67
+   },
+   "eksa-h27": {
+    "best": "c00-raw",
+    "wer": 0.67,
+    "raw": 0.67
+   },
+   "emeet-officecore-m1a": {
+    "best": "c00-raw",
+    "wer": 0.67,
+    "raw": 0.67
+   },
+   "internal": {
+    "best": "c08-hp-rnnoise-lim",
+    "wer": 4.01,
+    "raw": 4.68
+   },
+   "jabra-evolve30ii": {
+    "best": "c00-raw",
+    "wer": 4.01,
+    "raw": 4.01
+   },
+   "jabra-speak510": {
+    "best": "c04-hp-agc-comp-lim",
+    "wer": 0.33,
+    "raw": 0.67
+   },
+   "lepist-le2103": {
+    "best": "c01-hp",
+    "wer": 0.67,
+    "raw": 1.0
+   },
+   "maono-lav-usb": {
+    "best": "c01-hp",
+    "wer": 0.33,
+    "raw": 1.0
+   },
+   "phone": {
+    "best": "c00-raw",
+    "wer": 0.67,
+    "raw": 0.67
+   },
+   "samson-q2u": {
+    "best": "c00-raw",
+    "wer": 1.0,
+    "raw": 1.0
+   },
+   "saramonic-btw-bt": {
+    "best": "c04-hp-agc-comp-lim",
+    "wer": 1.34,
+    "raw": 1.67
+   },
+   "ugreen-cm564": {
+    "best": "c01-hp",
+    "wer": 0.67,
+    "raw": 1.0
+   },
+   "ulanzi-wm10": {
+    "best": "c00-raw",
+    "wer": 1.0,
+    "raw": 1.0
+   },
+   "um02-conference": {
+    "best": "c00-raw",
+    "wer": 0.67,
+    "raw": 0.67
+   },
+   "yealink-bh70-bt": {
+    "best": "c00-raw",
+    "wer": 3.01,
+    "raw": 3.01
+   },
+   "yealink-bh70-dongle": {
+    "best": "c00-raw",
+    "wer": 1.0,
+    "raw": 1.0
+   },
+   "yealink-bh71-bt": {
+    "best": "c00-raw",
+    "wer": 1.0,
+    "raw": 1.0
+   },
+   "yealink-bh71-dongle": {
+    "best": "c00-raw",
+    "wer": 1.0,
+    "raw": 1.0
+   }
+  },
+  "nvidia/parakeet-tdt-0.6b-v2": {
+   "acer-usbc-headset": {
+    "best": "c08-hp-rnnoise-lim",
+    "wer": 4.35,
+    "raw": 5.35
+   },
+   "at2020": {
+    "best": "c08-hp-rnnoise-lim",
+    "wer": 6.35,
+    "raw": 6.69
+   },
+   "ath-m20x-sts": {
+    "best": "c08-hp-rnnoise-lim",
+    "wer": 5.69,
+    "raw": 6.02
+   },
+   "atr4697-usb": {
+    "best": "c09-hp-dfn-lim",
+    "wer": 4.01,
+    "raw": 4.35
+   },
+   "atr4750-usb": {
+    "best": "c00-raw",
+    "wer": 4.68,
+    "raw": 4.68
+   },
+   "eksa-h27": {
+    "best": "c01-hp",
+    "wer": 7.36,
+    "raw": 9.03
+   },
+   "emeet-officecore-m1a": {
+    "best": "c00-raw",
+    "wer": 4.01,
+    "raw": 4.01
+   },
+   "internal": {
+    "best": "c05-hp-shelf-lim",
+    "wer": 7.69,
+    "raw": 8.36
+   },
+   "jabra-evolve30ii": {
+    "best": "c10-narrowband-8k",
+    "wer": 8.36,
+    "raw": 9.36
+   },
+   "jabra-speak510": {
+    "best": "c10-narrowband-8k",
+    "wer": 4.68,
+    "raw": 5.69
+   },
+   "lepist-le2103": {
+    "best": "c04-hp-agc-comp-lim",
+    "wer": 5.02,
+    "raw": 6.02
+   },
+   "maono-lav-usb": {
+    "best": "c01-hp",
+    "wer": 4.35,
+    "raw": 4.68
+   },
+   "phone": {
+    "best": "c00-raw",
+    "wer": 5.02,
+    "raw": 5.02
+   },
+   "samson-q2u": {
+    "best": "c08-hp-rnnoise-lim",
+    "wer": 5.69,
+    "raw": 6.35
+   },
+   "saramonic-btw-bt": {
+    "best": "c05-hp-shelf-lim",
+    "wer": 9.7,
+    "raw": 10.7
+   },
+   "ugreen-cm564": {
+    "best": "c01-hp",
+    "wer": 5.69,
+    "raw": 6.35
+   },
+   "ulanzi-wm10": {
+    "best": "c00-raw",
+    "wer": 5.35,
+    "raw": 5.35
+   },
+   "um02-conference": {
+    "best": "c07-wpe-hp-lim",
+    "wer": 4.35,
+    "raw": 5.69
+   },
+   "yealink-bh70-bt": {
+    "best": "c10-narrowband-8k",
+    "wer": 6.69,
+    "raw": 8.7
+   },
+   "yealink-bh70-dongle": {
+    "best": "c10-narrowband-8k",
+    "wer": 6.35,
+    "raw": 9.7
+   },
+   "yealink-bh71-bt": {
+    "best": "c10-narrowband-8k",
+    "wer": 4.68,
+    "raw": 7.36
+   },
+   "yealink-bh71-dongle": {
+    "best": "c10-narrowband-8k",
+    "wer": 4.01,
+    "raw": 8.7
+   }
+  }
+ }
+}

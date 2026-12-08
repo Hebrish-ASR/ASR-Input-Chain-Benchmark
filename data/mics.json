@@ -249,7 +249,8 @@
    "device_name": "LEPIST LE2103",
    "native_format": "s16le 1ch 48000Hz",
    "rrp": null,
-   "rrp_note": "no credible list price found (2026-12-08 search)"
+   "rrp_note": "no credible list price found (2026-12-08 search)",
+   "notes": "Room tone at -17 dBFS: the device itself emits noise or a tone (the room was quiet for every other mic)."
   },
   "emeet-officecore-m1a": {
    "mic": "EMEET OfficeCore M1A",

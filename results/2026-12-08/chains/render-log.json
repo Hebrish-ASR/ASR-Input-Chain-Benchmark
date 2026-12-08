@@ -1,0 +1,376 @@
+[
+ {
+  "mic": "internal",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.01,
+   "c01-hp": 0.23,
+   "c02-hp-lim": 0.74,
+   "c03-hp-agc-lim": 0.36,
+   "c04-hp-agc-comp-lim": 0.7,
+   "c05-hp-shelf-lim": 0.24,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 6.62,
+   "c09-hp-dfn-lim": 9.27,
+   "c07-wpe-hp-lim": 3.82
+  }
+ },
+ {
+  "mic": "phone",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.01,
+   "c01-hp": 0.22,
+   "c02-hp-lim": 0.78,
+   "c03-hp-agc-lim": 0.26,
+   "c04-hp-agc-comp-lim": 0.66,
+   "c05-hp-shelf-lim": 0.24,
+   "c06-hp-presence-lim": 0.24,
+   "c08-hp-rnnoise-lim": 5.55,
+   "c09-hp-dfn-lim": 7.75,
+   "c07-wpe-hp-lim": 3.26
+  }
+ },
+ {
+  "mic": "ath-m20x-sts",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.02,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.75,
+   "c03-hp-agc-lim": 0.37,
+   "c04-hp-agc-comp-lim": 0.68,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 6.77,
+   "c09-hp-dfn-lim": 8.46,
+   "c07-wpe-hp-lim": 3.33
+  }
+ },
+ {
+  "mic": "samson-q2u",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.03,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.78,
+   "c03-hp-agc-lim": 0.37,
+   "c04-hp-agc-comp-lim": 0.78,
+   "c05-hp-shelf-lim": 0.26,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 6.64,
+   "c09-hp-dfn-lim": 8.72,
+   "c07-wpe-hp-lim": 4.13
+  }
+ },
+ {
+  "mic": "at2020",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.02,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 1.34,
+   "c03-hp-agc-lim": 0.41,
+   "c04-hp-agc-comp-lim": 0.9,
+   "c05-hp-shelf-lim": 0.26,
+   "c06-hp-presence-lim": 0.27,
+   "c08-hp-rnnoise-lim": 11.17,
+   "c09-hp-dfn-lim": 15.35,
+   "c07-wpe-hp-lim": 4.21
+  }
+ },
+ {
+  "mic": "yealink-bh70-dongle",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.06,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.96,
+   "c03-hp-agc-lim": 0.44,
+   "c04-hp-agc-comp-lim": 0.76,
+   "c05-hp-shelf-lim": 0.27,
+   "c06-hp-presence-lim": 0.28,
+   "c08-hp-rnnoise-lim": 7.3,
+   "c09-hp-dfn-lim": 10.6,
+   "c07-wpe-hp-lim": 4.29
+  }
+ },
+ {
+  "mic": "yealink-bh70-bt",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.22,
+   "c02-hp-lim": 0.72,
+   "c03-hp-agc-lim": 0.25,
+   "c04-hp-agc-comp-lim": 0.59,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 5.14,
+   "c09-hp-dfn-lim": 7.6,
+   "c07-wpe-hp-lim": 3.13
+  }
+ },
+ {
+  "mic": "yealink-bh71-dongle",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.02,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.91,
+   "c03-hp-agc-lim": 0.31,
+   "c04-hp-agc-comp-lim": 0.74,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.26,
+   "c08-hp-rnnoise-lim": 8.37,
+   "c09-hp-dfn-lim": 11.64,
+   "c07-wpe-hp-lim": 4.03
+  }
+ },
+ {
+  "mic": "yealink-bh71-bt",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.8,
+   "c03-hp-agc-lim": 0.31,
+   "c04-hp-agc-comp-lim": 0.67,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 6.11,
+   "c09-hp-dfn-lim": 8.29,
+   "c07-wpe-hp-lim": 3.14
+  }
+ },
+ {
+  "mic": "acer-usbc-headset",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.75,
+   "c03-hp-agc-lim": 0.29,
+   "c04-hp-agc-comp-lim": 0.64,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 5.47,
+   "c09-hp-dfn-lim": 8.07,
+   "c07-wpe-hp-lim": 3.71
+  }
+ },
+ {
+  "mic": "eksa-h27",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.01,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.87,
+   "c03-hp-agc-lim": 0.33,
+   "c04-hp-agc-comp-lim": 0.68,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 6.39,
+   "c09-hp-dfn-lim": 8.66,
+   "c07-wpe-hp-lim": 3.86
+  }
+ },
+ {
+  "mic": "jabra-evolve30ii",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.23,
+   "c02-hp-lim": 0.74,
+   "c03-hp-agc-lim": 0.28,
+   "c04-hp-agc-comp-lim": 0.65,
+   "c05-hp-shelf-lim": 0.24,
+   "c06-hp-presence-lim": 0.26,
+   "c08-hp-rnnoise-lim": 6.07,
+   "c09-hp-dfn-lim": 9.17,
+   "c07-wpe-hp-lim": 3.65
+  }
+ },
+ {
+  "mic": "jabra-speak510",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.22,
+   "c02-hp-lim": 0.92,
+   "c03-hp-agc-lim": 0.3,
+   "c04-hp-agc-comp-lim": 0.66,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 6.49,
+   "c09-hp-dfn-lim": 9.55,
+   "c07-wpe-hp-lim": 3.06
+  }
+ },
+ {
+  "mic": "lepist-le2103",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.03,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.85,
+   "c03-hp-agc-lim": 0.33,
+   "c04-hp-agc-comp-lim": 0.73,
+   "c05-hp-shelf-lim": 0.26,
+   "c06-hp-presence-lim": 0.26,
+   "c08-hp-rnnoise-lim": 6.69,
+   "c09-hp-dfn-lim": 10.39,
+   "c07-wpe-hp-lim": 4.12
+  }
+ },
+ {
+  "mic": "emeet-officecore-m1a",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.02,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.9,
+   "c03-hp-agc-lim": 0.32,
+   "c04-hp-agc-comp-lim": 0.7,
+   "c05-hp-shelf-lim": 0.26,
+   "c06-hp-presence-lim": 0.3,
+   "c08-hp-rnnoise-lim": 7.25,
+   "c09-hp-dfn-lim": 11.55,
+   "c07-wpe-hp-lim": 4.29
+  }
+ },
+ {
+  "mic": "um02-conference",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.22,
+   "c02-hp-lim": 0.71,
+   "c03-hp-agc-lim": 0.26,
+   "c04-hp-agc-comp-lim": 0.51,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 5.05,
+   "c09-hp-dfn-lim": 6.73,
+   "c07-wpe-hp-lim": 3.05
+  }
+ },
+ {
+  "mic": "atr4697-usb",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.75,
+   "c03-hp-agc-lim": 0.29,
+   "c04-hp-agc-comp-lim": 0.68,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.27,
+   "c08-hp-rnnoise-lim": 5.96,
+   "c09-hp-dfn-lim": 8.0,
+   "c07-wpe-hp-lim": 3.66
+  }
+ },
+ {
+  "mic": "atr4750-usb",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.22,
+   "c02-hp-lim": 0.83,
+   "c03-hp-agc-lim": 0.27,
+   "c04-hp-agc-comp-lim": 0.64,
+   "c05-hp-shelf-lim": 0.26,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 5.81,
+   "c09-hp-dfn-lim": 8.07,
+   "c07-wpe-hp-lim": 3.15
+  }
+ },
+ {
+  "mic": "ugreen-cm564",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.76,
+   "c03-hp-agc-lim": 0.32,
+   "c04-hp-agc-comp-lim": 0.65,
+   "c05-hp-shelf-lim": 0.26,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 5.96,
+   "c09-hp-dfn-lim": 9.18,
+   "c07-wpe-hp-lim": 3.51
+  }
+ },
+ {
+  "mic": "maono-lav-usb",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.24,
+   "c02-hp-lim": 0.79,
+   "c03-hp-agc-lim": 0.26,
+   "c04-hp-agc-comp-lim": 0.61,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 5.72,
+   "c09-hp-dfn-lim": 8.37,
+   "c07-wpe-hp-lim": 3.25
+  }
+ },
+ {
+  "mic": "ulanzi-wm10",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.0,
+   "c01-hp": 0.17,
+   "c02-hp-lim": 0.62,
+   "c03-hp-agc-lim": 0.25,
+   "c04-hp-agc-comp-lim": 0.42,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 4.79,
+   "c09-hp-dfn-lim": 7.43,
+   "c07-wpe-hp-lim": 2.96
+  }
+ },
+ {
+  "mic": "saramonic-btw-bt",
+  "takes": 24,
+  "errors": [],
+  "seconds": {
+   "c00-raw": 0.05,
+   "c01-hp": 0.25,
+   "c02-hp-lim": 0.97,
+   "c03-hp-agc-lim": 0.32,
+   "c04-hp-agc-comp-lim": 0.66,
+   "c05-hp-shelf-lim": 0.25,
+   "c06-hp-presence-lim": 0.25,
+   "c08-hp-rnnoise-lim": 5.66,
+   "c09-hp-dfn-lim": 10.68,
+   "c07-wpe-hp-lim": 3.48
+  }
+ }
+]

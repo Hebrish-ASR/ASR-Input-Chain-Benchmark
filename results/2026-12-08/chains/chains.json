@@ -1,0 +1,13 @@
+{
+ "c00-raw": "raw (mono fold only)",
+ "c01-hp": "high-pass 80 Hz, 24 dB/oct",
+ "c02-hp-lim": "high-pass + limiter -3 dB",
+ "c03-hp-agc-lim": "high-pass + auto gain -20 LUFS + limiter (ASR Mic 'Dictation clean')",
+ "c04-hp-agc-comp-lim": "c03 + compressor 3:1 before the limiter",
+ "c05-hp-shelf-lim": "high-pass + low-shelf -4 dB at 200 Hz (proximity) + limiter",
+ "c06-hp-presence-lim": "high-pass + presence +3 dB at 3 kHz + limiter",
+ "c07-wpe-hp-lim": "WPE dereverberation + high-pass + limiter",
+ "c08-hp-rnnoise-lim": "high-pass + RNNoise + limiter",
+ "c09-hp-dfn-lim": "high-pass + DeepFilterNet (30 dB cap) + limiter",
+ "c10-narrowband-8k": "raw through 8 kHz (telephone band) and back"
+}

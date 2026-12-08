@@ -54,7 +54,7 @@ from the Hebrish capture app's Chain benchmark module.
 
 ## Results: microphone profile, 2026-12-08
 
-22 microphones and a phone, the same 24 sentences, raw (`results/2026-12-08/scores.md`; explore in the Space
+22 microphone setups (20 devices including the laptop and a phone; two Bluetooth headsets recorded directly and via dongle), the same 24 sentences, raw (`results/2026-12-08/scores.md`; explore in the Space
 [danielrosehill/Microphone-Profiler-Explorer](https://huggingface.co/spaces/danielrosehill/Microphone-Profiler-Explorer);
 takes, metrics and EQ curves in [danielrosehill/Microphone-Profiler-Takes](https://huggingface.co/datasets/danielrosehill/Microphone-Profiler-Takes)).
 Same room, same day, one mic at a time: every mic has its own take, intonation kept as consistent as possible.
@@ -71,6 +71,31 @@ Same room, same day, one mic at a time: every mic has its own take, intonation k
 
 Run: `MODAL_PROFILE=danielrosehill with-secrets modal run scripts/modal_profile.py` (CPU stage: listening copies, metrics, EQ,
 dataset push; L40S stage: both models), then `uv run scripts/score_profile.py`. Cost about US$0.25 including one failed run.
-Chains (high-pass, limiter, gain, denoisers, WPE) are the next step, rendered over these same takes.
+
+### Processing chains (`results/2026-12-08/chains/scores.md`)
+
+11 chains over all 528 takes, re-implementing ASR Mic Tuner's effects with its default settings (`scripts/modal_chains.py`;
+same algorithms, not PipeWire itself). The room is very quiet (almost no background noise), so this tests chains in a quiet room.
+
+- **Nothing measurably helps Sabich-Rolling**: high-pass, limiter, auto gain ("Dictation clean"), compressor, shelf, presence,
+  WPE and DeepFilterNet all land within about 0.1 point of raw (1.35% WER), intervals spanning zero.
+- **RNNoise hurts**: +0.94 points for Sabich (95% CI +0.56 to +1.4, 5 setups worse), +2.0 for base v2 (15 of 22 worse).
+- DeepFilterNet (30 dB cap) is neutral for Sabich, slightly worse for base v2 (+0.38). 8 kHz narrowband costs Sabich +0.18.
+- Recommendation for a quiet room: high-pass + auto gain + limiter (ASR Mic "Dictation clean") as a harmless level guard; no denoiser.
+  A noisy room is untested here.
+
+### Sound profiles against the AT2020 (`results/2026-12-08/profiles.json`, `scripts/mic_profiles.py`)
+
+The AT2020 is the reference for the speaker's real voice; every mic gets an EQ delta, closeness (RMS dB over 100 Hz-8 kHz), noise
+floor and SNR deltas and a generated sound description.
+
+## Previous art
+
+This supersedes [One-Shot Transcription Microphone Eval](https://github.com/danielrosehill/One-Shot-Transcription-Microphone-Eval)
+(December 2025 to February 2026: one ~2-minute passage per mic, one take, Whisper-1, 10 to 12 mics; finding: most mics within 4-6% WER,
+environment matters more than the mic). This run keeps its conclusion for the speaker's own model and adds per-sentence statistics,
+twice the mics, typed categories, a reference mic, processing chains and a browsable dataset. Mics in both: UGREEN CM564 gooseneck,
+Samson Q2U, EMEET speakerphone, OnePlus Nord 3. Published per-mic WERs from other studies: [Microphone-WER-Studies](https://huggingface.co/datasets/danielrosehill/Microphone-WER-Studies).
+
 
 Tag `v1.6` was pushed before its version bump and has no release; v1.7 carries those changes.
