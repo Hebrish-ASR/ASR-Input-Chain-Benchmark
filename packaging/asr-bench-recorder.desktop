@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=ASR Bench Recorder
-Comment=Record raw read-aloud takes per microphone for ASR input-chain benchmarking
-Exec=asr-bench-recorder
-Icon=audio-input-microphone
-Terminal=false
-Categories=AudioVideo;Audio;Recorder;

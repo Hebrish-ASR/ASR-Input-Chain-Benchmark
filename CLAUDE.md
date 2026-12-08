@@ -9,4 +9,4 @@ Releases: `v1.0`, `v1.1` … (tier small). VERSION in `recorder/record.py`; tag 
 `.github/workflows/release.yml` builds the .deb (never locally). Then publish it to the Hebrish APT
 repo from the Hebrish app repo: `gh release download v<VERSION> -R Hebrish-ASR/ASR-Input-Chain-Benchmark
 -p '*.deb' -D <dir>` and, in `Hebrish-App/desktop`, `with-secrets scripts/publish-apt.sh <dir>/<deb>`
-(package `asr-bench-recorder` is in its KNOWN list).
+(packages `mic-profiler` and the old `asr-bench-recorder` are in its KNOWN list).

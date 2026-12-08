@@ -1,14 +1,17 @@
 #!/usr/bin/python3
-"""ASR Bench Recorder: raw read-aloud takes per microphone, for the ASR input-chain benchmark.
+"""Microphone Profiler: the same read-aloud sentences, recorded raw on every microphone.
+
+For benchmarking input chains and ASR accuracy per mic, and for matching or comparing
+microphones and headsets on identical speech (formerly ASR Bench Recorder, v1.0 to v1.1).
 
 Records a fixed sentence set on one microphone at a time, raw (the mic's native channels at
 48 kHz, no effects), with levels, gain and ASR Mic Tuner's state saved per take. Nothing is
 processed here: chains, sample rates and bit depths are applied afterwards to the same raw
 takes, so any of them can be tested later without recording again.
 
-    asr-bench-recorder                       # the window; pick the mic in its list
-    asr-bench-recorder --list                # show inputs and exit
-    asr-bench-recorder --subset all          # all 50 sentences instead of core24
+    mic-profiler                       # the window; pick the mic in its list
+    mic-profiler --list                # show inputs and exit
+    mic-profiler --subset all          # all 50 sentences instead of core24
 
 Keys: Space start/stop a take · R redo · D delete this take · ← → move · Esc discard the take.
 
@@ -39,14 +42,14 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QApplication, QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-VERSION = "1.1"
-APP = "asr-bench-recorder"
+VERSION = "1.2"
+APP = "mic-profiler"
 ROOT = Path(__file__).resolve().parent.parent
 # From a source checkout: the repo's sentences/ and recordings/. Installed (.deb): sentences in
-# /usr/share/asr-bench-recorder, recordings in ~/ASR-Bench-Recordings.
+# /usr/share/mic-profiler, recordings in ~/Microphone-Profiler.
 FROM_SOURCE = (ROOT / "sentences" / "v1.json").exists() and (ROOT / "recorder").is_dir()
 SENTENCES = ROOT / "sentences/v1.json" if FROM_SOURCE else Path(f"/usr/share/{APP}/sentences/v1.json")
-RECORDINGS = ROOT / "recordings" if FROM_SOURCE else Path.home() / "ASR-Bench-Recordings"
+RECORDINGS = ROOT / "recordings" if FROM_SOURCE else Path.home() / "Microphone-Profiler"
 TUNER_STATE = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "asr-mic-tuner/asr-mic-state.json"
 RATE = 48000
 TAIL_S = 0.4                 # keep recording this long after Space, so the last word is whole
@@ -219,7 +222,7 @@ class Recorder(QWidget):
             "created": datetime.now().astimezone().isoformat(timespec="seconds"), "takes": {}}
         self.manifest.setdefault("mics", {}); self.manifest.setdefault("gains_at_start", {})
         self.procs, self.started = [], None
-        self.setWindowTitle("ASR input-chain benchmark recorder")
+        self.setWindowTitle("Microphone Profiler")
         self.resize(1100, 560)
         lay = QVBoxLayout(self)
         row = QHBoxLayout()

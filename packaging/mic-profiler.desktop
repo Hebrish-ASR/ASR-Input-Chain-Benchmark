@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Microphone Profiler
+Comment=Record the same sentences raw on every microphone, to benchmark and compare mics
+Exec=mic-profiler
+Icon=audio-input-microphone
+Terminal=false
+Categories=AudioVideo;Audio;Recorder;
