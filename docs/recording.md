@@ -32,6 +32,10 @@
 - **Room tone** counts down 5 s and stops by itself; Space does nothing during it.
 - **Flags after each take:** CLIPPED (peak ≥ −0.5 dBFS), too quiet (speech under −45 dBFS),
   gain changed. A flagged take does not advance: R to redo, → to keep it.
+- **Sentences per mic:** the `core15` subset by default (`--subset all` for the 50): 4 everyday, 3 developer,
+  2 numbers, 3 code-switching, 3 stress. Fifteen sentences (about 150 words) per mic shows large
+  differences; small ones will not clear the bootstrap interval.
+- **D** deletes the current sentence's take on this pass's mics (file and manifest entry).
 - **Read the sentence exactly**, at normal dictation pace and distance, as you would dictate.
 
 Tested 2026-12-08 (offscreen, one take, a USB headset mic and a laptop internal array mic):

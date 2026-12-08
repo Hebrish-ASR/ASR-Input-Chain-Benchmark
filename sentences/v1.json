@@ -3,55 +3,277 @@
   "created": "2026-12-08",
   "notes": "Written fresh for this benchmark, not taken from any training bank, so a model fine-tuned on the speaker's earlier takes has not seen them. Mix: everyday dictation, developer and agent prompts, numbers written as digits, a few English-Hebrew code-switching sentences (canonical romanized spellings), and sentences built to stress sibilants, plosives and soft endings.",
   "sentences": [
-    {"id": "s01", "kind": "everyday", "text": "Can you move the call with the accountant to Wednesday morning instead?"},
-    {"id": "s02", "kind": "everyday", "text": "I left the spare keys with the neighbour on the second floor."},
-    {"id": "s03", "kind": "everyday", "text": "Remind me to pick up batteries and a new phone charger on the way home."},
-    {"id": "s04", "kind": "everyday", "text": "The plumber said the leak under the kitchen sink is worse than he thought."},
-    {"id": "s05", "kind": "everyday", "text": "Let's skip the restaurant tonight and just order something in."},
-    {"id": "s06", "kind": "everyday", "text": "Please forward the invoice to the finance team and copy me on the reply."},
-    {"id": "s07", "kind": "everyday", "text": "The weather looks clear for the weekend, so the hike is still on."},
-    {"id": "s08", "kind": "everyday", "text": "I'm running about ten minutes late, so start the meeting without me."},
-    {"id": "s09", "kind": "everyday", "text": "Could you check whether the pharmacy is open on Friday afternoon?"},
-    {"id": "s10", "kind": "everyday", "text": "We need to renew the car insurance before the end of the month."},
-    {"id": "s11", "kind": "everyday", "text": "Thanks for the quick reply, that answers everything I wanted to know."},
-    {"id": "s12", "kind": "everyday", "text": "Put the blue folder back on the shelf above the printer when you're done."},
-    {"id": "s13", "kind": "everyday", "text": "My brother is flying in from Dublin next Tuesday and staying for a week."},
-    {"id": "s14", "kind": "everyday", "text": "Honestly, I think the first draft was clearer than this version."},
-    {"id": "s15", "kind": "everyday", "text": "Turn the heating down a little, it's far too warm in the office."},
-    {"id": "s16", "kind": "developer", "text": "Open the config file and change the default port to the one in the readme."},
-    {"id": "s17", "kind": "developer", "text": "Run the tests again, but only the ones that failed in the last build."},
-    {"id": "s18", "kind": "developer", "text": "Commit what you have, push it to main, and open a pull request for the rest."},
-    {"id": "s19", "kind": "developer", "text": "The Docker container keeps restarting because the health check times out."},
-    {"id": "s20", "kind": "developer", "text": "Add a retry with exponential backoff around the upload to the bucket."},
-    {"id": "s21", "kind": "developer", "text": "Check the logs on the home server and tell me why the backup job stopped."},
-    {"id": "s22", "kind": "developer", "text": "Rename the function so it says what it returns, not how it works."},
-    {"id": "s23", "kind": "developer", "text": "Use the PostgreSQL connection string from the environment, never hard-code it."},
-    {"id": "s24", "kind": "developer", "text": "The webhook fires twice, so make the handler idempotent before we ship."},
-    {"id": "s25", "kind": "developer", "text": "Fine-tune the speech model on the new recordings and compare the word error rate."},
-    {"id": "s26", "kind": "developer", "text": "Write a short summary of the pull request and list anything still unresolved."},
-    {"id": "s27", "kind": "developer", "text": "Deploy the static site from the main branch and purge the CDN cache afterwards."},
-    {"id": "s28", "kind": "numbers", "text": "The invoice came to 1,240 shekels, and they want it paid by the 15th."},
-    {"id": "s29", "kind": "numbers", "text": "Set the timer for 25 minutes and remind me again at 4:30."},
-    {"id": "s30", "kind": "numbers", "text": "The new laptop has 32 GB of memory and a 1 TB drive."},
-    {"id": "s31", "kind": "numbers", "text": "Flight 318 leaves at 6:45 in the morning from Terminal 3."},
-    {"id": "s32", "kind": "numbers", "text": "Only 7 of the 40 people we invited have replied so far."},
-    {"id": "s33", "kind": "codeswitching", "text": "I still need to renew my teudat zehut at misrad hapnim next week."},
-    {"id": "s34", "kind": "codeswitching", "text": "The kupat cholim moved my appointment again, what a balagan."},
-    {"id": "s35", "kind": "codeswitching", "text": "The arnona bill went up again this year, so I'm calling the municipality."},
-    {"id": "s36", "kind": "codeswitching", "text": "He's on miluim until the end of the month, so the project waits."},
-    {"id": "s37", "kind": "codeswitching", "text": "Meet me at the tachana merkazit, the bus leaves at three, yalla."},
-    {"id": "s38", "kind": "codeswitching", "text": "The mazgan in the bedroom is dripping again, but otherwise beseder."},
-    {"id": "s39", "kind": "codeswitching", "text": "We're going to savta for erev Shabbat, so I'll be offline after four."},
-    {"id": "s40", "kind": "codeswitching", "text": "Bituach leumi finally sent the letter, sababa, one thing less to chase."},
-    {"id": "s41", "kind": "stress", "text": "She sells sixty-six silk scarves at the seaside stall on Saturdays."},
-    {"id": "s42", "kind": "stress", "text": "The tall pine table tipped and the cups crashed to the tiled floor."},
-    {"id": "s43", "kind": "stress", "text": "His speech stressed the costs, the risks and the steps still missing."},
-    {"id": "s44", "kind": "stress", "text": "Fresh fish, crisp chips and a splash of vinegar suit me fine."},
-    {"id": "s45", "kind": "stress", "text": "Leave it with me and I'll look into it in the morning."},
-    {"id": "s46", "kind": "stress", "text": "We thought it through, but in the end we left it as it was."},
-    {"id": "s47", "kind": "stress", "text": "The film was fine, though the ending felt a bit rushed."},
-    {"id": "s48", "kind": "stress", "text": "Should we ask them, or would that seem a little odd?"},
-    {"id": "s49", "kind": "stress", "text": "Hold on, let me think about that for a second."},
-    {"id": "s50", "kind": "stress", "text": "Text me when you get there, and drive safely."}
-  ]
+    {
+      "id": "s01",
+      "kind": "everyday",
+      "text": "Can you move the call with the accountant to Wednesday morning instead?"
+    },
+    {
+      "id": "s02",
+      "kind": "everyday",
+      "text": "I left the spare keys with the neighbour on the second floor."
+    },
+    {
+      "id": "s03",
+      "kind": "everyday",
+      "text": "Remind me to pick up batteries and a new phone charger on the way home."
+    },
+    {
+      "id": "s04",
+      "kind": "everyday",
+      "text": "The plumber said the leak under the kitchen sink is worse than he thought."
+    },
+    {
+      "id": "s05",
+      "kind": "everyday",
+      "text": "Let's skip the restaurant tonight and just order something in."
+    },
+    {
+      "id": "s06",
+      "kind": "everyday",
+      "text": "Please forward the invoice to the finance team and copy me on the reply."
+    },
+    {
+      "id": "s07",
+      "kind": "everyday",
+      "text": "The weather looks clear for the weekend, so the hike is still on."
+    },
+    {
+      "id": "s08",
+      "kind": "everyday",
+      "text": "I'm running about ten minutes late, so start the meeting without me."
+    },
+    {
+      "id": "s09",
+      "kind": "everyday",
+      "text": "Could you check whether the pharmacy is open on Friday afternoon?"
+    },
+    {
+      "id": "s10",
+      "kind": "everyday",
+      "text": "We need to renew the car insurance before the end of the month."
+    },
+    {
+      "id": "s11",
+      "kind": "everyday",
+      "text": "Thanks for the quick reply, that answers everything I wanted to know."
+    },
+    {
+      "id": "s12",
+      "kind": "everyday",
+      "text": "Put the blue folder back on the shelf above the printer when you're done."
+    },
+    {
+      "id": "s13",
+      "kind": "everyday",
+      "text": "My brother is flying in from Dublin next Tuesday and staying for a week."
+    },
+    {
+      "id": "s14",
+      "kind": "everyday",
+      "text": "Honestly, I think the first draft was clearer than this version."
+    },
+    {
+      "id": "s15",
+      "kind": "everyday",
+      "text": "Turn the heating down a little, it's far too warm in the office."
+    },
+    {
+      "id": "s16",
+      "kind": "developer",
+      "text": "Open the config file and change the default port to the one in the readme."
+    },
+    {
+      "id": "s17",
+      "kind": "developer",
+      "text": "Run the tests again, but only the ones that failed in the last build."
+    },
+    {
+      "id": "s18",
+      "kind": "developer",
+      "text": "Commit what you have, push it to main, and open a pull request for the rest."
+    },
+    {
+      "id": "s19",
+      "kind": "developer",
+      "text": "The Docker container keeps restarting because the health check times out."
+    },
+    {
+      "id": "s20",
+      "kind": "developer",
+      "text": "Add a retry with exponential backoff around the upload to the bucket."
+    },
+    {
+      "id": "s21",
+      "kind": "developer",
+      "text": "Check the logs on the home server and tell me why the backup job stopped."
+    },
+    {
+      "id": "s22",
+      "kind": "developer",
+      "text": "Rename the function so it says what it returns, not how it works."
+    },
+    {
+      "id": "s23",
+      "kind": "developer",
+      "text": "Use the PostgreSQL connection string from the environment, never hard-code it."
+    },
+    {
+      "id": "s24",
+      "kind": "developer",
+      "text": "The webhook fires twice, so make the handler idempotent before we ship."
+    },
+    {
+      "id": "s25",
+      "kind": "developer",
+      "text": "Fine-tune the speech model on the new recordings and compare the word error rate."
+    },
+    {
+      "id": "s26",
+      "kind": "developer",
+      "text": "Write a short summary of the pull request and list anything still unresolved."
+    },
+    {
+      "id": "s27",
+      "kind": "developer",
+      "text": "Deploy the static site from the main branch and purge the CDN cache afterwards."
+    },
+    {
+      "id": "s28",
+      "kind": "numbers",
+      "text": "The invoice came to 1,240 shekels, and they want it paid by the 15th."
+    },
+    {
+      "id": "s29",
+      "kind": "numbers",
+      "text": "Set the timer for 25 minutes and remind me again at 4:30."
+    },
+    {
+      "id": "s30",
+      "kind": "numbers",
+      "text": "The new laptop has 32 GB of memory and a 1 TB drive."
+    },
+    {
+      "id": "s31",
+      "kind": "numbers",
+      "text": "Flight 318 leaves at 6:45 in the morning from Terminal 3."
+    },
+    {
+      "id": "s32",
+      "kind": "numbers",
+      "text": "Only 7 of the 40 people we invited have replied so far."
+    },
+    {
+      "id": "s33",
+      "kind": "codeswitching",
+      "text": "I still need to renew my teudat zehut at misrad hapnim next week."
+    },
+    {
+      "id": "s34",
+      "kind": "codeswitching",
+      "text": "The kupat cholim moved my appointment again, what a balagan."
+    },
+    {
+      "id": "s35",
+      "kind": "codeswitching",
+      "text": "The arnona bill went up again this year, so I'm calling the municipality."
+    },
+    {
+      "id": "s36",
+      "kind": "codeswitching",
+      "text": "He's on miluim until the end of the month, so the project waits."
+    },
+    {
+      "id": "s37",
+      "kind": "codeswitching",
+      "text": "Meet me at the tachana merkazit, the bus leaves at three, yalla."
+    },
+    {
+      "id": "s38",
+      "kind": "codeswitching",
+      "text": "The mazgan in the bedroom is dripping again, but otherwise beseder."
+    },
+    {
+      "id": "s39",
+      "kind": "codeswitching",
+      "text": "We're going to savta for erev Shabbat, so I'll be offline after four."
+    },
+    {
+      "id": "s40",
+      "kind": "codeswitching",
+      "text": "Bituach leumi finally sent the letter, sababa, one thing less to chase."
+    },
+    {
+      "id": "s41",
+      "kind": "stress",
+      "text": "She sells sixty-six silk scarves at the seaside stall on Saturdays."
+    },
+    {
+      "id": "s42",
+      "kind": "stress",
+      "text": "The tall pine table tipped and the cups crashed to the tiled floor."
+    },
+    {
+      "id": "s43",
+      "kind": "stress",
+      "text": "His speech stressed the costs, the risks and the steps still missing."
+    },
+    {
+      "id": "s44",
+      "kind": "stress",
+      "text": "Fresh fish, crisp chips and a splash of vinegar suit me fine."
+    },
+    {
+      "id": "s45",
+      "kind": "stress",
+      "text": "Leave it with me and I'll look into it in the morning."
+    },
+    {
+      "id": "s46",
+      "kind": "stress",
+      "text": "We thought it through, but in the end we left it as it was."
+    },
+    {
+      "id": "s47",
+      "kind": "stress",
+      "text": "The film was fine, though the ending felt a bit rushed."
+    },
+    {
+      "id": "s48",
+      "kind": "stress",
+      "text": "Should we ask them, or would that seem a little odd?"
+    },
+    {
+      "id": "s49",
+      "kind": "stress",
+      "text": "Hold on, let me think about that for a second."
+    },
+    {
+      "id": "s50",
+      "kind": "stress",
+      "text": "Text me when you get there, and drive safely."
+    }
+  ],
+  "subsets": {
+    "core15": {
+      "ids": [
+        "s01",
+        "s03",
+        "s06",
+        "s13",
+        "s17",
+        "s19",
+        "s23",
+        "s28",
+        "s31",
+        "s33",
+        "s34",
+        "s39",
+        "s41",
+        "s45",
+        "s48"
+      ],
+      "note": "Default per-mic set (2026-12-08): 4 everyday, 3 developer, 2 numbers, 3 code-switching, 3 stress. Every mic reads these; the full 50 is optional."
+    }
+  }
 }

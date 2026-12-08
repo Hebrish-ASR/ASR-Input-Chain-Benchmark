@@ -9,7 +9,7 @@ rendered offline over identical takes and scored by word error rate.
     /usr/bin/python3 recorder/record.py --mic headset=ATH --mic internal=pci
     /usr/bin/python3 recorder/record.py --list                # show inputs and exit
 
-Keys: Space start/stop a take · R redo this sentence · ← → move · Esc discard the take.
+Keys: Space start/stop a take · R redo this sentence · D delete this take · ← → move · Esc discard the take.
 
 One mic at a time (recommended, 2026-12-08): run it once per mic with a single --mic and the same
 --session; the passes merge into one manifest. Recording several mics at once works, but on one
@@ -196,7 +196,7 @@ class Recorder(QWidget):
         self.state = QLabel(); self.state.setFont(QFont("Sans", 16)); self.state.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.state.setWordWrap(True)
         self.result = QLabel(); self.result.setFont(QFont("Monospace", 12)); self.result.setWordWrap(True)
-        self.help = QLabel("Space: start / stop   ·   R: redo   ·   ← →: move   ·   Esc: discard take")
+        self.help = QLabel("Space: start / stop   ·   R: redo   ·   D: delete take   ·   ← →: move   ·   Esc: discard take")
         self.help.setStyleSheet("color: #888")
         for w in (self.count, self.text, self.state, self.result, self.help):
             lay.addWidget(w)
@@ -339,10 +339,27 @@ class Recorder(QWidget):
                 self._discard()
         elif k == Qt.Key.Key_R:
             self._start()
+        elif k == Qt.Key.Key_D:
+            self._delete()
         elif k == Qt.Key.Key_Right and self.i < len(self.items) - 1:
             self.i += 1; self._show()
         elif k == Qt.Key.Key_Left and self.i > 0:
             self.i -= 1; self._show()
+
+    def _delete(self):
+        """D: delete this sentence's take on this pass's mics (files and manifest entry)."""
+        it = self.items[self.i]
+        take = self.manifest["takes"].get(it["id"])
+        if not take:
+            return
+        for m in self.mics:
+            r = take["mics"].pop(m["label"], None)
+            if r:
+                (self.out / r["file"]).unlink(missing_ok=True)
+        if not take["mics"]:
+            del self.manifest["takes"][it["id"]]
+        self._save()
+        self._show("Take deleted. Space to record it again.")
 
     def closeEvent(self, e):
         self._discard()
@@ -357,6 +374,8 @@ def main():
                     help="an input to record, by part of its node name or description; repeat for each mic. "
                          "Default: every hardware input")
     ap.add_argument("--sentences", default=str(ROOT / "sentences/v1.json"))
+    ap.add_argument("--subset", default="core15",
+                    help="named subset in the sentences file (default core15, read on every mic); 'all' for every sentence")
     ap.add_argument("--session", default=datetime.now().strftime("%Y-%m-%d"),
                     help="folder under recordings/ (default: today); an existing one resumes")
     ap.add_argument("--no-room-tone", action="store_true", help="skip the 5 s room-tone take at the start")
@@ -374,7 +393,13 @@ def main():
         sys.exit("no hardware inputs found")
     if len({m["label"] for m in mics}) != len(mics):
         sys.exit("two mics have the same label; name them with --mic LABEL=NAME")
-    items = json.loads(Path(a.sentences).read_text())["sentences"]
+    data = json.loads(Path(a.sentences).read_text())
+    items = data["sentences"]
+    if a.subset != "all":
+        keep = data.get("subsets", {}).get(a.subset, {}).get("ids")
+        if not keep:
+            sys.exit(f"no subset {a.subset!r} in {a.sentences}")
+        items = [it for it in items if it["id"] in keep]
     if not a.no_room_tone:
         items = [ROOM] + items
     out = ROOT / "recordings" / a.session
