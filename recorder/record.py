@@ -48,6 +48,17 @@ QUIET_DBFS = -45.0           # speech RMS under this is too quiet to be a fair t
 TUNER_SETTINGS = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "asr-mic-tuner/settings.json"
 ROOM = {"id": "room", "kind": "room", "text": "Room tone: stay quiet for 5 seconds."}
 
+# How to place each mic, shown in the banner. Matched on the label or description, first hit wins.
+PLACEMENT = [(("internal", "laptop", "pci"), "laptop mic: sit at your normal distance from the laptop"),
+             (("headset", "ath"), "headset: wear it, mic boom at your mouth"),
+             (("q2u", "handheld", "dynamic"), "hold it up to your mouth"),
+             (("lav", "lapel"), "clip it to your collar")]
+
+
+def placement(m):
+    text = (m["label"] + " " + m["description"]).lower()
+    return next((hint for keys, hint in PLACEMENT if any(k in text for k in keys)), "use it as you normally would")
+
 
 # ---------------------------------------------------------------- devices
 
@@ -172,6 +183,13 @@ class Recorder(QWidget):
         self.setWindowTitle("ASR input-chain benchmark recorder: " + ", ".join(m["label"] for m in mics))
         self.resize(1100, 520)
         lay = QVBoxLayout(self)
+        names = " + ".join(m["label"].upper() for m in mics)
+        how = " · ".join(placement(m) for m in mics)
+        self.banner = QLabel(f"MIC: {names}   —   {how}")
+        self.banner.setFont(QFont("Sans", 20, QFont.Weight.Bold)); self.banner.setWordWrap(True)
+        self.banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.banner.setStyleSheet("background: #1f4e8c; color: white; padding: 10px; border-radius: 6px")
+        lay.addWidget(self.banner)
         self.count = QLabel(); self.count.setFont(QFont("Sans", 13))
         self.text = QLabel(); self.text.setWordWrap(True); self.text.setFont(QFont("Sans", 30))
         self.text.setAlignment(Qt.AlignmentFlag.AlignCenter)
