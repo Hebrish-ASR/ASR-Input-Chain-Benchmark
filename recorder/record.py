@@ -11,6 +11,10 @@ rendered offline over identical takes and scored by word error rate.
 
 Keys: Space start/stop a take · R redo this sentence · ← → move · Esc discard the take.
 
+One mic at a time (recommended, 2026-12-08): run it once per mic with a single --mic and the same
+--session; the passes merge into one manifest. Recording several mics at once works, but on one
+laptop a USB headset intermittently delivered silence while another mic recorded with it.
+
 Needs PipeWire (`pw-record`, `pactl`) and PyQt6 (Ubuntu: python3-pyqt6). Standard
 library otherwise. Each mic is its own capture stream, so the files are not
 sample-locked to each other (separate clocks); that is fine here, because every file
@@ -155,16 +159,17 @@ class Recorder(QWidget):
         self.manifest_path = out / "manifest.json"
         self.manifest = json.loads(self.manifest_path.read_text()) if self.manifest_path.exists() else {
             "created": datetime.now().astimezone().isoformat(timespec="seconds"), "takes": {}}
-        self.manifest["mics"] = {m["label"]: {k: m[k] for k in ("node", "description", "channels", "spec", "port")}
-                                 for m in mics}
+        # One session can be filled one mic at a time (a pass per mic): mics and takes merge.
+        self.manifest.setdefault("mics", {}).update(
+            {m["label"]: {k: m[k] for k in ("node", "description", "channels", "spec", "port")} for m in mics})
         self.start_gains = gains()
         self.manifest.setdefault("gains_at_start", {}).update(
             {m["label"]: self.start_gains.get(m["node"]) for m in mics})
         self._save()
         self.procs, self.started = [], None
-        self.i = next((k for k, it in enumerate(items) if it["id"] not in self.manifest["takes"]), len(items) - 1)
+        self.i = next((k for k, it in enumerate(items) if not self._done(it["id"])), len(items) - 1)
 
-        self.setWindowTitle("ASR input-chain benchmark recorder")
+        self.setWindowTitle("ASR input-chain benchmark recorder: " + ", ".join(m["label"] for m in mics))
         self.resize(1100, 520)
         lay = QVBoxLayout(self)
         self.count = QLabel(); self.count.setFont(QFont("Sans", 13))
@@ -182,6 +187,11 @@ class Recorder(QWidget):
         self._show()
 
     # -- helpers
+    def _done(self, sid):
+        """Recorded on every mic of this pass."""
+        take = self.manifest["takes"].get(sid)
+        return bool(take) and all(m["label"] in take["mics"] for m in self.mics)
+
     def _save(self):
         tmp = self.manifest_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(self.manifest, indent=2, ensure_ascii=False) + "\n")
@@ -189,11 +199,11 @@ class Recorder(QWidget):
 
     def _show(self, note=""):
         it = self.items[self.i]
-        done = sum(1 for x in self.items if x["id"] in self.manifest["takes"])
+        done = sum(1 for x in self.items if self._done(x["id"]))
         self.count.setText(f"{self.i + 1} / {len(self.items)}   ·   {it['id']} ({it['kind']})   ·   "
                            f"{done} recorded   ·   mics: {', '.join(m['label'] for m in self.mics)}")
         self.text.setText(it["text"])
-        taken = it["id"] in self.manifest["takes"]
+        taken = self._done(it["id"])
         self.text.setStyleSheet("color: #2ea44f" if taken else "")
         if self.procs:
             self.state.setText("● Recording: read the sentence, then press Space")
@@ -204,7 +214,8 @@ class Recorder(QWidget):
             self.state.setStyleSheet("")
         if not self.procs:
             take = self.manifest["takes"].get(it["id"])
-            self.result.setText(self._describe(take) if take else "")
+            mine = {k: v for k, v in (take or {}).get("mics", {}).items() if k in {m["label"] for m in self.mics}}
+            self.result.setText(self._describe({"mics": mine}) if mine else "")
 
     def _describe(self, take):
         lines = []
@@ -265,8 +276,8 @@ class Recorder(QWidget):
         self._halt()
         it = self.items[self.i]
         now = gains()
-        take = {"text": it["text"], "kind": it["kind"],
-                "recorded": datetime.now().astimezone().isoformat(timespec="seconds"), "mics": {}}
+        take = self.manifest["takes"].get(it["id"]) or {"text": it["text"], "kind": it["kind"], "mics": {}}
+        take["recorded"] = datetime.now().astimezone().isoformat(timespec="seconds")
         for m in self.mics:
             part = self.pending[m["label"]]
             final = part.with_suffix("")          # drop .part
@@ -278,14 +289,16 @@ class Recorder(QWidget):
                      too_quiet=it["id"] != "room" and (r["rms_dbfs"] or -120) < QUIET_DBFS,
                      gain_changed=bool(g0) and (g0.get("index"), g0.get("pipewire_volume_percent"))
                      != (g1.get("index"), g1.get("pipewire_volume_percent")))
+            r["recorded"] = take["recorded"]
             take["mics"][m["label"]] = r
         self.manifest["takes"][it["id"]] = take
         self._save()
-        bad = any(r["clipped"] or r["too_quiet"] or r["gain_changed"] for r in take["mics"].values())
+        bad = any(take["mics"][m["label"]][k] for m in self.mics for k in ("clipped", "too_quiet", "gain_changed"))
         if not bad and self.i < len(self.items) - 1:
             self.i += 1
             self._show("Saved. Next one:")
-            self.result.setText(f"previous ({it['id']}):\n" + self._describe(take))
+            self.result.setText(f"previous ({it['id']}):\n" + self._describe(
+                {"mics": {m["label"]: take["mics"][m["label"]] for m in self.mics}}))
         else:
             self._show("Check the warning below; R to redo, → to keep it and go on." if bad else
                        "All done. Close the window.")

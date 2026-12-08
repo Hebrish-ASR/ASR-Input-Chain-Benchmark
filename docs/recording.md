@@ -3,7 +3,14 @@
 `recorder/record.py` (PyQt6, PipeWire; standard library otherwise; run with the system
 `/usr/bin/python3`, which has `python3-pyqt6`).
 
-- **Both mics at once.** One `pw-record` stream per mic, started together for every take, raw:
+- **One mic at a time (recommended; found 2026-12-08).** Run a full pass per mic with a single
+  `--mic` and the same `--session`; passes merge into one `manifest.json` (a sentence counts as
+  done per mic). Simultaneous capture (below) works in principle, but on the test laptop the USB
+  headset intermittently delivered silence (noise floor, about −73 dBFS) while another mic recorded
+  at the same time, and worked alone. `pw-top` showed it running as a follower of the internal
+  mic's driver. Not resolved; sequential passes avoid it. The cost: mic-vs-mic differences include
+  reading-to-reading variation; chain-vs-chain differences within a mic do not.
+- **Several mics at once** (`--mic` repeated). One `pw-record` stream per mic, started together for every take, raw:
   48 kHz, the mic's native channel count (a laptop array mic is often 2 channels; both are kept),
   32-bit PCM WAV. The streams are not sample-locked (separate device clocks); each file is
   scored against the sentence on its own, so they need not be.
