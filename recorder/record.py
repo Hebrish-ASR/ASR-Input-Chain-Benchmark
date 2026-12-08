@@ -97,6 +97,22 @@ def autogain_on():
         return False
 
 
+def set_autogain(on):
+    """Turn ASR Mic Tuner's ASR auto gain on or off through its own settings store (atomic; a
+    running tray picks the change up within about 2 s). True if it worked."""
+    for lib in ("/usr/lib/asr-mic-tuner",):
+        if Path(lib).is_dir() and lib not in sys.path:
+            sys.path.append(lib)
+    try:
+        from asrmictuner import store
+        settings = store.load_settings()
+        settings["asr_autogain"] = bool(on)
+        store.save_settings(settings)
+        return autogain_on() == bool(on)
+    except Exception:
+        return False
+
+
 # ---------------------------------------------------------------- audio checks
 
 def levels(path):
@@ -130,6 +146,12 @@ class Recorder(QWidget):
     def __init__(self, mics, items, out, allow_autogain):
         super().__init__()
         self.mics, self.items, self.out, self.allow_autogain = mics, items, out, allow_autogain
+        # ASR auto gain moves the hardware gain while you speak: off for the session, back on at close.
+        self.restore_autogain = False
+        if autogain_on() and not allow_autogain:
+            if set_autogain(False):
+                self.restore_autogain = True
+                time.sleep(2.5)            # let a running Tuner tray take the change in
         self.manifest_path = out / "manifest.json"
         self.manifest = json.loads(self.manifest_path.read_text()) if self.manifest_path.exists() else {
             "created": datetime.now().astimezone().isoformat(timespec="seconds"), "takes": {}}
@@ -149,6 +171,7 @@ class Recorder(QWidget):
         self.text = QLabel(); self.text.setWordWrap(True); self.text.setFont(QFont("Sans", 30))
         self.text.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.state = QLabel(); self.state.setFont(QFont("Sans", 16)); self.state.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.state.setWordWrap(True)
         self.result = QLabel(); self.result.setFont(QFont("Monospace", 12)); self.result.setWordWrap(True)
         self.help = QLabel("Space: start / stop   ·   R: redo   ·   ← →: move   ·   Esc: discard take")
         self.help.setStyleSheet("color: #888")
@@ -197,8 +220,9 @@ class Recorder(QWidget):
     # -- recording
     def _start(self):
         if autogain_on() and not self.allow_autogain:
-            self._show("ASR auto gain is on in ASR Mic Tuner: it moves the gain while you speak. "
-                       "Turn it off in the Tuner's tray menu (ASR auto gain), then press Space.")
+            self._show("ASR auto gain is on in ASR Mic Tuner and could not be turned off from here. "
+                       "Turn it off in the Tuner's tray menu, then press Space.")
+            self.state.setStyleSheet("color: #d43333")
             return
         it = self.items[self.i]
         self.pending = {}
@@ -217,8 +241,10 @@ class Recorder(QWidget):
 
     def _tick(self):
         if self.procs:
-            self.state.setText(f"● Recording {time.monotonic() - self.started:4.1f} s: "
-                               + ("stay quiet" if self.items[self.i]["id"] == "room" else "press Space when done"))
+            t = time.monotonic() - self.started
+            self.state.setText(f"● Room tone: stay quiet, {max(0.0, ROOM_S - t):3.1f} s left"
+                               if self.items[self.i]["id"] == "room"
+                               else f"● Recording {t:4.1f} s: press Space when done")
 
     def _halt(self):
         procs, self.procs = self.procs, []
@@ -274,6 +300,8 @@ class Recorder(QWidget):
     def keyPressEvent(self, e):
         k = e.key()
         if k == Qt.Key.Key_Space:
+            if self.procs and self.items[self.i]["id"] == "room":
+                return                     # room tone stops by itself after ROOM_S
             self._stop() if self.procs else self._start()
         elif self.procs:
             if k == Qt.Key.Key_Escape:
@@ -287,6 +315,8 @@ class Recorder(QWidget):
 
     def closeEvent(self, e):
         self._discard()
+        if self.restore_autogain:
+            set_autogain(True)
         super().closeEvent(e)
 
 
@@ -300,7 +330,8 @@ def main():
                     help="folder under recordings/ (default: today); an existing one resumes")
     ap.add_argument("--no-room-tone", action="store_true", help="skip the 5 s room-tone take at the start")
     ap.add_argument("--allow-autogain", action="store_true",
-                    help="record even if ASR Mic Tuner's ASR auto gain is on (gain may move between takes)")
+                    help="leave ASR Mic Tuner's ASR auto gain as it is (by default it is turned off for the "
+                         "session and back on when the window closes; gain may move between takes if on)")
     ap.add_argument("--list", action="store_true", help="list inputs and exit")
     a = ap.parse_args()
     if a.list:

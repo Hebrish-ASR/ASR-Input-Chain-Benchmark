@@ -16,9 +16,13 @@
 - **Gain stays fixed.** Set each mic's gain once before starting (ASR Mic Tuner's tune is fine),
   then leave it. The recorder reads each mic's analog gain and PipeWire volume from
   `asr-mic-tuner --list --json` at the start and after every take; a change is flagged
-  ("gain changed since start") and the take should be redone. It refuses to start while ASR Mic
-  Tuner's **ASR auto gain** is on (it moves the hardware gain while you speak); turn it off in the
-  Tuner's tray menu for the session (`--allow-autogain` overrides).
+  ("gain changed since start") and the take should be redone. ASR Mic Tuner's **ASR auto gain**
+  moves the hardware gain while you speak, so the recorder turns it off when it opens (through the
+  Tuner's own settings store, `asrmictuner.store`) and back on when the window closes;
+  `--allow-autogain` leaves it alone. If it cannot be turned off, Space shows why and does not record.
+  (Before 2026-12-08 evening it only refused to start, with a one-line message cut off by the
+  window edge: it looked as if Space did nothing.)
+- **Room tone** counts down 5 s and stops by itself; Space does nothing during it.
 - **Flags after each take:** CLIPPED (peak ≥ −0.5 dBFS), too quiet (speech under −45 dBFS),
   gain changed. A flagged take does not advance: R to redo, → to keep it.
 - **Read the sentence exactly**, at normal dictation pace and distance, as you would dictate.
