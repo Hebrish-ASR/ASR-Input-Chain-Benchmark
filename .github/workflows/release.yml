@@ -1,0 +1,32 @@
+# Build the .deb and attach it to the GitHub release for a v* tag. Builds happen here only.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches VERSION
+        run: |
+          want="${GITHUB_REF_NAME#v}"
+          have="$(sed -n 's/^VERSION = "\(.*\)"/\1/p' recorder/record.py)"
+          echo "tag $want, VERSION $have"; test "$want" = "$have"
+      - name: Syntax check
+        run: python3 -m py_compile recorder/record.py
+      - name: Build
+        run: ./build-deb.sh
+      - name: Inspect
+        run: dpkg-deb --info dist/*.deb && dpkg-deb --contents dist/*.deb
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          deb="dist/asr-bench-recorder_${TAG#v}_all.deb"
+          if gh release view "$TAG" >/dev/null 2>&1; then gh release upload "$TAG" "$deb" --clobber
+          else gh release create "$TAG" "$deb" --title "ASR Bench Recorder $TAG" --notes "Install: sudo apt install asr-bench-recorder (Hebrish APT repo, https://ppa.hebrish.app), or sudo apt install ./$(basename "$deb")"
+          fi

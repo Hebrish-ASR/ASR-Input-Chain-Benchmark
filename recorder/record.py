@@ -1,24 +1,24 @@
 #!/usr/bin/python3
-"""Dual-microphone sentence recorder for the ASR input-chain benchmark.
+"""ASR Bench Recorder: raw read-aloud takes per microphone, for the ASR input-chain benchmark.
 
-Records every sentence from two (or more) microphones at the same time, raw (no
-effects, the mic's native channels at 48 kHz), so each processing chain can later be
-rendered offline over identical takes and scored by word error rate.
+Records a fixed sentence set on one microphone at a time, raw (the mic's native channels at
+48 kHz, no effects), with levels, gain and ASR Mic Tuner's state saved per take. Nothing is
+processed here: chains, sample rates and bit depths are applied afterwards to the same raw
+takes, so any of them can be tested later without recording again.
 
-    /usr/bin/python3 recorder/record.py                       # every hardware mic
-    /usr/bin/python3 recorder/record.py --mic headset=ATH --mic internal=pci
-    /usr/bin/python3 recorder/record.py --list                # show inputs and exit
+    asr-bench-recorder                       # the window; pick the mic in its list
+    asr-bench-recorder --list                # show inputs and exit
+    asr-bench-recorder --subset all          # all 50 sentences instead of core15
 
-Keys: Space start/stop a take · R redo this sentence · D delete this take · ← → move · Esc discard the take.
+Keys: Space start/stop a take · R redo · D delete this take · ← → move · Esc discard the take.
 
-One mic at a time (recommended, 2026-12-08): pick the mic in the window's list (Rescan after
-plugging or pairing one); every pass goes into the same session and manifest. Recording several mics at once works, but on one
-laptop a USB headset intermittently delivered silence while another mic recorded with it.
+One mic at a time (2026-12-08): pick the mic in the window's list (Rescan after plugging or
+pairing one); every pass goes into the same session and manifest. Several mics at once (repeat
+--mic) works in principle, but on one laptop a USB headset intermittently delivered silence while
+another mic recorded with it.
 
-Needs PipeWire (`pw-record`, `pactl`) and PyQt6 (Ubuntu: python3-pyqt6). Standard
-library otherwise. Each mic is its own capture stream, so the files are not
-sample-locked to each other (separate clocks); that is fine here, because every file
-is scored against the sentence on its own. Docs: docs/recording.md.
+Needs PipeWire (`pw-record`, `pactl`) and PyQt6 (Ubuntu: python3-pyqt6); standard library
+otherwise. Docs: docs/recording.md in https://github.com/Hebrish-ASR/ASR-Input-Chain-Benchmark.
 """
 
 import argparse
@@ -39,7 +39,15 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QApplication, QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+VERSION = "1.0"
+APP = "asr-bench-recorder"
 ROOT = Path(__file__).resolve().parent.parent
+# From a source checkout: the repo's sentences/ and recordings/. Installed (.deb): sentences in
+# /usr/share/asr-bench-recorder, recordings in ~/ASR-Bench-Recordings.
+FROM_SOURCE = (ROOT / "sentences" / "v1.json").exists() and (ROOT / "recorder").is_dir()
+SENTENCES = ROOT / "sentences/v1.json" if FROM_SOURCE else Path(f"/usr/share/{APP}/sentences/v1.json")
+RECORDINGS = ROOT / "recordings" if FROM_SOURCE else Path.home() / "ASR-Bench-Recordings"
+TUNER_STATE = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "asr-mic-tuner/asr-mic-state.json"
 RATE = 48000
 TAIL_S = 0.4                 # keep recording this long after Space, so the last word is whole
 ROOM_S = 5.0                 # length of the room-tone take
@@ -128,6 +136,29 @@ def autogain_on():
         return False
 
 
+def tuner_state():
+    """What ASR Mic Tuner is doing, written with every take (None if it is not installed): whether ASR Mic
+    runs and with which chain, and the gain automation. The takes are raw hardware captures either way;
+    this documents the conditions."""
+    if not TUNER_SETTINGS.parent.is_dir():
+        return None
+    try:
+        settings = json.loads(TUNER_SETTINGS.read_text())
+    except (OSError, ValueError):
+        settings = {}
+    try:
+        state = json.loads(TUNER_STATE.read_text())
+    except (OSError, ValueError):
+        state = {}
+    active = subprocess.run(["systemctl", "--user", "is-active", "asr-mic-tuner-asr-mic.service"],
+                            capture_output=True, text=True).stdout.strip() == "active"
+    tray = subprocess.run(["pgrep", "-f", "asr-mic-tuner --tray"], capture_output=True).returncode == 0
+    return {"asr_mic_running": active, "tray_running": tray,
+            "asr_mic_chain": state.get("chain") if active else None,
+            "asr_mic_fed_by": state.get("device") if active else None,
+            "asr_autogain": settings.get("asr_autogain"), "follow_default_mic": settings.get("follow_default_mic")}
+
+
 def set_autogain(on):
     """Turn ASR Mic Tuner's ASR auto gain on or off through its own settings store (atomic; a
     running tray picks the change up within about 2 s). True if it worked."""
@@ -202,6 +233,9 @@ class Recorder(QWidget):
         rescan.clicked.connect(self._fill_picker)
         row.addWidget(rescan)
         lay.addLayout(row)
+        self.note = QLabel(); self.note.setWordWrap(True)
+        self.note.setStyleSheet("background: #fff4ce; color: #5c4400; padding: 6px; border-radius: 4px")
+        lay.addWidget(self.note)
         self.banner = QLabel()
         self.banner.setFont(QFont("Sans", 20, QFont.Weight.Bold)); self.banner.setWordWrap(True)
         self.banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -268,7 +302,20 @@ class Recorder(QWidget):
         tmp.write_text(json.dumps(self.manifest, indent=2, ensure_ascii=False) + "\n")
         tmp.replace(self.manifest_path)
 
+    def _safety(self):
+        """The yellow note: anything that could make a raw take less than raw."""
+        t = tuner_state()
+        lines = []
+        if t and t["asr_mic_running"]:
+            lines.append("ASR Mic is running: for the cleanest raw takes, stop it for the session "
+                         "(ASR Mic Tuner tray → untick 'ASR Mic running'). Its state is saved with every take either way.")
+        if t and t["asr_autogain"]:
+            lines.append("ASR auto gain is on and will move the mic gain while you speak: turn it off in the Tuner's tray.")
+        self.note.setText("⚠ " + "  ".join(lines) if lines else "")
+        self.note.setVisible(bool(lines))
+
     def _show(self, note=""):
+        self._safety()
         it = self.items[self.i]
         done = sum(1 for x in self.items if self._done(x["id"]))
         self.count.setText(f"{self.i + 1} / {len(self.items)}   ·   {it['id']} ({it['kind']})   ·   "
@@ -349,6 +396,7 @@ class Recorder(QWidget):
         now = gains()
         take = self.manifest["takes"].get(it["id"]) or {"text": it["text"], "kind": it["kind"], "mics": {}}
         take["recorded"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        tuner = tuner_state()
         for m in self.mics:
             part = self.pending[m["label"]]
             final = part.with_suffix("")          # drop .part
@@ -361,6 +409,8 @@ class Recorder(QWidget):
                      gain_changed=bool(g0) and (g0.get("index"), g0.get("pipewire_volume_percent"))
                      != (g1.get("index"), g1.get("pipewire_volume_percent")))
             r["recorded"] = take["recorded"]
+            r["asr_mic_tuner"] = tuner
+            r["recorder_version"] = VERSION
             take["mics"][m["label"]] = r
         self.manifest["takes"][it["id"]] = take
         self._save()
@@ -428,7 +478,9 @@ def main():
     ap.add_argument("--mic", action="append", metavar="[LABEL=]NAME",
                     help="an input to record, by part of its node name or description; repeat for each mic. "
                          "Default: every hardware input")
-    ap.add_argument("--sentences", default=str(ROOT / "sentences/v1.json"))
+    ap.add_argument("--sentences", default=str(SENTENCES))
+    ap.add_argument("--out", default=str(RECORDINGS), help=f"folder for sessions (default {RECORDINGS})")
+    ap.add_argument("--version", action="version", version=f"{APP} {VERSION}")
     ap.add_argument("--subset", default="core15",
                     help="named subset in the sentences file (default core15, read on every mic); 'all' for every sentence")
     ap.add_argument("--session", default=datetime.now().strftime("%Y-%m-%d"),
@@ -455,7 +507,7 @@ def main():
         items = [it for it in items if it["id"] in keep]
     if not a.no_room_tone:
         items = [ROOM] + items
-    out = ROOT / "recordings" / a.session
+    out = Path(a.out).expanduser() / a.session
     out.mkdir(parents=True, exist_ok=True)
     app = QApplication(sys.argv)
     w = Recorder(mics, items, out, a.allow_autogain)

@@ -19,16 +19,27 @@ offline to the identical raw takes, transcribed by the same models, and scored a
 sentence text. Because every chain sees the same audio, differences are the chain's alone.
 Full plan: [`docs/plan.md`](docs/plan.md).
 
-## Record
+## Record: ASR Bench Recorder
+
+Capture is kept apart from processing: the recorder only takes **raw** audio (native channels,
+48 kHz) per microphone, with levels, gain and ASR Mic Tuner's state per take. Chains, sample rates
+and bit depths are applied afterwards to the same takes, so new ones can be tested without
+recording again.
+
+Install (Ubuntu 26.04, from the Hebrish APT repository):
 
 ```bash
-/usr/bin/python3 recorder/record.py --list                        # inputs
-/usr/bin/python3 recorder/record.py --mic headset=ATH --mic internal=pci
+curl -fsSL https://ppa.hebrish.app/setup.sh | sudo sh -s asr-bench-recorder
+asr-bench-recorder
 ```
 
-Space starts and stops a take, R redoes it, ← → move, Esc discards. Details and the gain rules:
-[`docs/recording.md`](docs/recording.md). Recordings go to `recordings/<date>/` (not in Git;
-published as a dataset with the results).
+Or the `.deb` from the [releases](https://github.com/Hebrish-ASR/ASR-Input-Chain-Benchmark/releases),
+or from a checkout: `/usr/bin/python3 recorder/record.py`. Pick the mic in the list at the top
+(Rescan after plugging or pairing one), Space starts and stops a take, R redoes, D deletes, ← →
+move. A yellow note warns when ASR Mic or ASR auto gain is running. Recordings: `~/ASR-Bench-Recordings/<session>/`
+when installed, `recordings/<session>/` from a checkout (not in Git; published as a dataset with the
+results). Details: [`docs/recording.md`](docs/recording.md). On a phone, the Hebrish capture app's
+Module menu has the same sentences (see `docs/recording.md`).
 
 ## Results
 
