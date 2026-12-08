@@ -42,7 +42,7 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QApplication, QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-VERSION = "1.2"
+VERSION = "1.3"
 APP = "mic-profiler"
 ROOT = Path(__file__).resolve().parent.parent
 # From a source checkout: the repo's sentences/ and recordings/. Installed (.deb): sentences in
@@ -63,7 +63,8 @@ ROOM = {"id": "room", "kind": "room", "text": "Room tone: stay quiet for 5 secon
 PLACEMENT = [(("internal", "laptop", "pci"), "laptop mic: sit at your normal distance from the laptop"),
              (("headset", "ath", "yealink", "jabra", "evolve"), "headset: wear it, mic boom at your mouth"),
              (("q2u", "handheld", "dynamic"), "hold it up to your mouth"),
-             (("lav", "lapel"), "clip it to your collar")]
+             (("lav", "lapel"), "clip it to your collar"),
+             (("at2020", "condenser"), "condenser on a stand: about a hand's width from your mouth, slightly off-axis; 48V phantom on")]
 
 
 def placement(m):
@@ -87,8 +88,10 @@ def sources():
     return found
 
 
+# XLR mics come through an audio interface, which names the device; the mic is mapped here
+# (2026-12-08: an AT2020 on an Alctron XU-2MK3). Another mic on the same interface: --label.
 LABELS = [(("pci", "internal"), "internal"), (("q2u",), "q2u"), (("ath-m",), "headset"),
-          (("jabra",), "jabra"), (("boya", "by-cm"), "boya")]
+          (("jabra",), "jabra"), (("boya", "by-cm"), "boya"), (("alctron", "xu-2mk3"), "at2020")]
 
 
 def label_for(m):
@@ -100,7 +103,7 @@ def label_for(m):
         base = slug(" ".join(m["description"].split()[:2]))
     if m["node"].startswith("bluez_input."):
         return base + "-bt"
-    return base + ("-usb" if base not in {"internal", "q2u", "headset", "boya"} and "usb" in m["node"] else "")
+    return base + ("-usb" if base not in {"internal", "q2u", "headset", "boya", "at2020"} and "usb" in m["node"] else "")
 
 
 def slug(text):
